@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Baby, School, Palette, Trophy, Monitor, Music } from "lucide-react";
 import { SiteLayout, PageHero } from "@/components/SiteLayout";
+import cls from "@/assets/g5.jpg.asset.json";
 
 export const Route = createFileRoute("/academics")({
   head: () => ({
@@ -36,6 +37,7 @@ function Academics() {
           </div>
         ))}
       </section>
+      <section className="container-x pb-16"><img src={cls.url} alt="Pupils learning in class" loading="lazy" className="aspect-[16/7] w-full rounded-3xl object-cover shadow-soft" /></section>
       <section className="bg-secondary py-16">
         <div className="container-x">
           <h2 className="text-3xl font-bold text-primary">School hours</h2>

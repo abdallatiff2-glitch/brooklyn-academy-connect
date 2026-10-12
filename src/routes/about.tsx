@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHero } from "@/components/SiteLayout";
-import girl from "@/assets/pupil-girl.jpg.asset.json";
+import girl from "@/assets/g2.jpg.asset.json";
 import hiring from "@/assets/hiring.jpg.asset.json";
 import { SCHOOL, waLink } from "@/lib/site";
 
