@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Heart, Globe2, Palette, Calendar, Quote, MessageCircle } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
-import hero from "@/assets/hero.jpg";
-import arts from "@/assets/arts.jpg";
+import heroA from "@/assets/pupils-group.jpg.asset.json";
+import artsA from "@/assets/pupil-boy.jpg.asset.json";
+const hero = heroA.url;
+const arts = artsA.url;
 import { waLink } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
@@ -32,7 +34,7 @@ function Home() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden">
-        <img src={hero} alt="Brooklyn Academy pupils reading together" width={1600} height={1008} className="absolute inset-0 h-full w-full object-cover" />
+        <img src={hero} alt="Brooklyn Academy pupils sharing a meal" className="absolute inset-0 h-full w-full object-cover" />
         <div className="hero-overlay absolute inset-0" />
         <div className="container-x relative py-24 md:py-36">
           <p className="eyebrow text-gold">When your dreams meet a chance</p>
@@ -56,7 +58,7 @@ function Home() {
       </section>
 
       <section className="container-x grid items-center gap-12 py-24 md:grid-cols-2">
-        <img src={arts} alt="Pupils painting in creative arts class" loading="lazy" width={1200} height={912} className="rounded-3xl shadow-soft" />
+        <img src={arts} alt="Brooklyn Academy pupil" loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
         <div>
           <p className="eyebrow">Why Brooklyn</p>
           <h2 className="mt-3 text-4xl font-bold text-primary">Education that reflects the real world</h2>

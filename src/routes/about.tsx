@@ -1,5 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHero } from "@/components/SiteLayout";
+import girl from "@/assets/pupil-girl.jpg.asset.json";
+import hiring from "@/assets/hiring.jpg.asset.json";
+import { SCHOOL, waLink } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -30,6 +33,7 @@ function About() {
           </div>
         ))}
       </section>
+      <section className="container-x pb-20"><img src={girl.url} alt="Brooklyn Academy pupil" loading="lazy" className="aspect-[16/7] w-full rounded-3xl object-cover shadow-soft" /></section>
       <section className="bg-secondary py-20">
         <div className="container-x">
           <p className="eyebrow">Meet our experts</p>
@@ -44,6 +48,18 @@ function About() {
                 <div className="text-sm text-accent">{r}</div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+      <section className="container-x grid items-center gap-10 py-20 md:grid-cols-2">
+        <img src={hiring.url} alt="We are hiring class teachers for Primary One and Two" loading="lazy" className="w-full rounded-3xl shadow-soft" />
+        <div>
+          <p className="eyebrow">Careers</p>
+          <h2 className="mt-3 text-4xl font-bold text-primary">We are hiring class teachers</h2>
+          <p className="mt-4 text-muted-foreground">We're looking for Primary One and Primary Two class teachers with a strong command of English. Send your CV to {SCHOOL.email} or reach us on {SCHOOL.phone}.</p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={`mailto:${SCHOOL.email}?subject=Class%20Teacher%20Application`} className="rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground">Email your CV</a>
+            <a href={waLink("Hello, I'm interested in the class teacher vacancy.")} target="_blank" rel="noreferrer" className="rounded-full bg-whatsapp px-6 py-3 font-bold text-whatsapp-foreground">Ask on WhatsApp</a>
           </div>
         </div>
       </section>
