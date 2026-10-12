@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Heart, Globe2, Palette, Calendar, Quote, MessageCircle } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
-import heroA from "@/assets/pupils-group.jpg.asset.json";
-import artsA from "@/assets/pupil-boy.jpg.asset.json";
+import heroA from "@/assets/g3.jpg.asset.json";
+import artsA from "@/assets/g6.jpg.asset.json";
 const hero = heroA.url;
 const arts = artsA.url;
 import { waLink } from "@/lib/site";
@@ -34,7 +34,7 @@ function Home() {
   return (
     <SiteLayout>
       <section className="relative overflow-hidden">
-        <img src={hero} alt="Brooklyn Academy pupils sharing a meal" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={hero} alt="Brooklyn Academy pupils in uniform" className="absolute inset-0 h-full w-full object-cover" />
         <div className="hero-overlay absolute inset-0" />
         <div className="container-x relative py-24 md:py-36">
           <p className="eyebrow text-gold">When your dreams meet a chance</p>
