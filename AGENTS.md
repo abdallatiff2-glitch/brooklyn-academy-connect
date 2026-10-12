@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- School contact details and WhatsApp number live in src/lib/site.ts; all WhatsApp links use waLink() so the number changes in one place.
+- Admin access is granted via the user_roles table (role=admin); new sign-ups get the student role by trigger.
