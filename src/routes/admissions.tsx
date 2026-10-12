@@ -42,7 +42,7 @@ function Admissions() {
     e.preventDefault();
     setErr(null);
     const parsed = schema.safeParse(Object.fromEntries(new FormData(e.currentTarget)));
-    if (!parsed.success) return setErr(parsed.error.issues[0].message);
+    if (!parsed.success) return setErr(parsed.error.issues[0]?.message ?? "Invalid input");
     setBusy(true);
     const d = parsed.data;
     const { error } = await supabase.from("applications").insert({

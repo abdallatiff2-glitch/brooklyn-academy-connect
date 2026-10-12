@@ -38,7 +38,7 @@ function About() {
             {team.map(([n, r]) => (
               <div key={n} className="rounded-2xl bg-card p-6 text-center">
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary font-display text-xl font-bold text-primary-foreground">
-                  {n.split(" ").map((x) => x[0]).slice(0, 2).join("")}
+                  {n!.split(" ").map((x) => x[0]).slice(0, 2).join("")}
                 </div>
                 <div className="mt-4 font-bold text-primary">{n}</div>
                 <div className="text-sm text-accent">{r}</div>

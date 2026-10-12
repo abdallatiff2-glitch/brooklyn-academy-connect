@@ -65,7 +65,7 @@ function ResultsAdmin() {
     e.preventDefault();
     const form = e.currentTarget;
     const p = resultSchema.safeParse(Object.fromEntries(new FormData(form)));
-    if (!p.success) return setMsg(p.error.issues[0].message);
+    if (!p.success) return setMsg(p.error.issues[0]?.message ?? "Invalid input");
     const { error } = await supabase.from("results").insert({ ...p.data, grade: gradeFor(p.data.marks), remarks: p.data.remarks || null });
     setMsg(error ? error.message : `Saved ${p.data.subject}: ${p.data.marks} (${gradeFor(p.data.marks)})`);
     if (!error) (form.elements.namedItem("subject") as HTMLInputElement).value = "";
