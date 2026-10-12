@@ -14,16 +14,149 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      applications: {
+        Row: {
+          child_name: string
+          class_applying: string
+          created_at: string
+          date_of_birth: string | null
+          email: string | null
+          id: string
+          notes: string | null
+          parent_name: string
+          phone: string
+          previous_school: string | null
+          status: string
+        }
+        Insert: {
+          child_name: string
+          class_applying: string
+          created_at?: string
+          date_of_birth?: string | null
+          email?: string | null
+          id?: string
+          notes?: string | null
+          parent_name: string
+          phone: string
+          previous_school?: string | null
+          status?: string
+        }
+        Update: {
+          child_name?: string
+          class_applying?: string
+          created_at?: string
+          date_of_birth?: string | null
+          email?: string | null
+          id?: string
+          notes?: string | null
+          parent_name?: string
+          phone?: string
+          previous_school?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string
+          id: string
+          student_class: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id: string
+          student_class?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          student_class?: string | null
+        }
+        Relationships: []
+      }
+      results: {
+        Row: {
+          created_at: string
+          grade: string | null
+          id: string
+          marks: number
+          remarks: string | null
+          student_id: string
+          subject: string
+          term: string
+          year: number
+        }
+        Insert: {
+          created_at?: string
+          grade?: string | null
+          id?: string
+          marks: number
+          remarks?: string | null
+          student_id: string
+          subject: string
+          term: string
+          year: number
+        }
+        Update: {
+          created_at?: string
+          grade?: string | null
+          id?: string
+          marks?: number
+          remarks?: string | null
+          student_id?: string
+          subject?: string
+          term?: string
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "results_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "student"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +283,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "student"],
+    },
   },
 } as const
