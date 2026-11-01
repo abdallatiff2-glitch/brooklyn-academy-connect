@@ -7,6 +7,8 @@ import { SCHOOL, waLink } from "@/lib/site";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Contact Brooklyn Academy — Visit, Call or WhatsApp" },
       { name: "description", content: "Get in touch with Brooklyn Academy on Kampala–Mityana Road by phone, email or WhatsApp." },
       { property: "og:title", content: "Contact Brooklyn Academy" },
@@ -31,7 +33,7 @@ function Contact() {
             const Icon = I as typeof MapPin;
             return (
               <div key={t as string} className="flex gap-4 rounded-2xl border bg-card p-5">
-                <Icon className="h-6 w-6 shrink-0 text-accent" />
+                <Icon className="h-6 w-6 shrink-0 text-primary" />
                 <div><div className="font-bold text-primary">{t as string}</div><div className="text-sm text-muted-foreground">{v as string}</div></div>
               </div>
             );

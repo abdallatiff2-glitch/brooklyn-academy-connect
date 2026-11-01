@@ -10,6 +10,8 @@ import { waLink } from "@/lib/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Brooklyn Academy Uganda — Strive and Shine" },
       { name: "description", content: "Brooklyn Academy is a hybrid elementary school on Kampala–Mityana Road blending local and international curricula. Apply online today." },
       { property: "og:title", content: "Brooklyn Academy Uganda — Strive and Shine" },
@@ -49,7 +51,7 @@ function Home() {
       <section className="container-x relative grid gap-4 md:grid-cols-3">
         {pillars.map((p) => (
           <div key={p.title} className="rounded-2xl bg-card p-7 shadow-soft">
-            <p.icon className="h-8 w-8 text-accent" />
+            <p.icon className="h-8 w-8 text-primary" />
             <h3 className="mt-4 text-xl font-bold text-primary">{p.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{p.text}</p>
           </div>

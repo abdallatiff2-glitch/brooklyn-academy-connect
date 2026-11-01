@@ -9,6 +9,8 @@ import { waLink } from "@/lib/site";
 export const Route = createFileRoute("/admissions")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Apply Online — Brooklyn Academy Admissions" },
       { name: "description", content: "Enrol your child at Brooklyn Academy Uganda. Submit an online application in minutes." },
       { property: "og:title", content: "Apply to Brooklyn Academy" },

@@ -29,7 +29,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <img src={logo.url} alt="Brooklyn Academy crest" className="h-11 w-11 rounded-full object-contain" />
             <div className="leading-tight">
               <div className="font-display text-lg font-bold text-primary">Brooklyn Academy</div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-accent">Elementary School</div>
+              <div className="font-subtitle text-[10px] font-bold uppercase text-subtitle">Elementary School</div>
             </div>
           </Link>
           <nav className="hidden items-center gap-6 md:flex">
