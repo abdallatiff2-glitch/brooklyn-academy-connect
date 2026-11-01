@@ -88,7 +88,7 @@ function Admissions() {
           </form>
         )}
         <aside className="space-y-4">
-          <div className="rounded-2xl bg-primary p-6 text-primary-foreground">
+          <div className="rounded-2xl bg-secondary p-6 text-secondary-foreground">
             <h3 className="text-xl font-bold">How it works</h3>
             <ol className="mt-4 space-y-3 text-sm opacity-90">
               <li>1. Submit the online application</li>

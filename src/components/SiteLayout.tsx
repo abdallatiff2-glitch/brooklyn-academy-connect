@@ -56,7 +56,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="bg-primary text-primary-foreground">
+      <footer className="bg-secondary text-secondary-foreground">
         <div className="container-x grid gap-10 py-14 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-3">
