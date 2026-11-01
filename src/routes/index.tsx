@@ -10,8 +10,6 @@ import { waLink } from "@/lib/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
       { title: "Brooklyn Academy Uganda — Strive and Shine" },
       { name: "description", content: "Brooklyn Academy is a hybrid elementary school on Kampala–Mityana Road blending local and international curricula. Apply online today." },
       { property: "og:title", content: "Brooklyn Academy Uganda — Strive and Shine" },
@@ -35,12 +33,13 @@ const events = [
 function Home() {
   return (
     <SiteLayout>
-      <section className="overflow-hidden bg-background">
-        <img src={hero} alt="Brooklyn Academy pupils in uniform" className="max-h-[620px] w-full object-cover object-center" />
-        <div className="container-x py-12 md:py-16">
-          <p className="eyebrow">When your dreams meet a chance</p>
-          <h1 className="mt-4 max-w-2xl text-5xl font-bold leading-[1.05] text-primary md:text-7xl">Strive and <em>Shine</em>.</h1>
-          <p className="mt-6 max-w-xl text-lg text-muted-foreground">We don't just prepare learners for the next grade — we prepare them for the next stage of their lives.</p>
+      <section className="relative overflow-hidden">
+        <img src={hero} alt="Brooklyn Academy pupils in uniform" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="hero-overlay absolute inset-0" />
+        <div className="container-x relative py-24 md:py-36">
+          <p className="eyebrow text-gold">When your dreams meet a chance</p>
+          <h1 className="mt-4 max-w-2xl text-5xl font-bold leading-[1.05] text-primary-foreground md:text-7xl">Strive and <em className="text-gold">Shine</em>.</h1>
+          <p className="mt-6 max-w-xl text-lg text-primary-foreground/85">We don't just prepare learners for the next grade — we prepare them for the next stage of their lives.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/admissions" className="rounded-full bg-accent px-6 py-3 font-bold text-accent-foreground shadow-soft hover:opacity-90">Apply online</Link>
             <a href={waLink()} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-whatsapp px-6 py-3 font-bold text-whatsapp-foreground hover:opacity-90"><MessageCircle className="h-4 w-4" /> WhatsApp us</a>
@@ -48,10 +47,10 @@ function Home() {
         </div>
       </section>
 
-      <section className="container-x relative grid gap-4 md:grid-cols-3">
+      <section className="container-x -mt-10 relative grid gap-4 md:grid-cols-3">
         {pillars.map((p) => (
           <div key={p.title} className="rounded-2xl bg-card p-7 shadow-soft">
-            <p.icon className="h-8 w-8 text-primary" />
+            <p.icon className="h-8 w-8 text-accent" />
             <h3 className="mt-4 text-xl font-bold text-primary">{p.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{p.text}</p>
           </div>
@@ -76,7 +75,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="bg-secondary py-20 text-secondary-foreground">
+      <section className="bg-primary py-20 text-primary-foreground">
         <div className="container-x grid gap-12 md:grid-cols-2">
           <div>
             <p className="eyebrow text-gold">Upcoming</p>

@@ -7,8 +7,6 @@ import { SCHOOL, waLink } from "@/lib/site";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
       { title: "About Brooklyn Academy — Our Story & Team" },
       { name: "description", content: "Meet the leaders and teachers of Brooklyn Academy, a hybrid elementary school on Kampala–Mityana Road." },
       { property: "og:title", content: "About Brooklyn Academy" },
@@ -47,7 +45,7 @@ function About() {
                   {n!.split(" ").map((x) => x[0]).slice(0, 2).join("")}
                 </div>
                 <div className="mt-4 font-bold text-primary">{n}</div>
-                <div className="text-sm text-primary">{r}</div>
+                <div className="text-sm text-accent">{r}</div>
               </div>
             ))}
           </div>

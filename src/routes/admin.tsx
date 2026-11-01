@@ -8,8 +8,6 @@ import { useAuth } from "@/hooks/useAuth";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
       { title: "Staff Admin — Brooklyn Academy" },
       { name: "description", content: "Staff area for managing results and applications." },
       { name: "robots", content: "noindex" },

@@ -4,13 +4,10 @@ import { LogOut, GraduationCap } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
-import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/portal")({
   head: () => ({
     meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
       { title: "Student Portal — Brooklyn Academy Results" },
       { name: "description", content: "Sign in to view term results, marks and grades at Brooklyn Academy." },
       { property: "og:title", content: "Brooklyn Academy Student Portal" },
@@ -34,7 +31,7 @@ function Portal() {
 }
 
 function AuthForm() {
-  const [mode, setMode] = useState<"in" | "up" | "recovery">("in");
+  const [mode, setMode] = useState<"in" | "up">("in");
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -42,10 +39,7 @@ function AuthForm() {
     e.preventDefault();
     const f = Object.fromEntries(new FormData(e.currentTarget)) as { email: string; password: string; full_name?: string; student_class?: string };
     setBusy(true); setMsg(null);
-    if (mode === "recovery") {
-      const { error } = await supabase.auth.resetPasswordForEmail(f.email, { redirectTo: `${window.location.origin}/reset-password` });
-      setMsg(error ? error.message : "If an account exists for this email, a recovery link has been sent. Check your inbox and spam folder.");
-    } else if (mode === "in") {
+    if (mode === "in") {
       const { error } = await supabase.auth.signInWithPassword({ email: f.email, password: f.password });
       if (error) setMsg(error.message);
     } else {
@@ -60,23 +54,22 @@ function AuthForm() {
 
   return (
     <div className="mx-auto max-w-md rounded-3xl bg-card p-8 shadow-soft">
-      <GraduationCap className="h-10 w-10 text-primary" />
-      <h1 className="mt-3 text-3xl font-bold text-primary">{mode === "recovery" ? "Recover your account" : "School Portal"}</h1>
-      <p className="mt-1 text-sm text-muted-foreground">{mode === "in" ? "Student, parent and administrator sign in." : mode === "recovery" ? "Enter your email to receive a password recovery link." : "Create a student/parent account."}</p>
+      <GraduationCap className="h-10 w-10 text-accent" />
+      <h1 className="mt-3 text-3xl font-bold text-primary">Student Portal</h1>
+      <p className="mt-1 text-sm text-muted-foreground">{mode === "in" ? "Sign in to view results and marks." : "Create a student/parent account."}</p>
       <form onSubmit={submit} className="mt-6 space-y-3">
         {mode === "up" && (<>
           <input name="full_name" required placeholder="Student full name" className={field} />
           <input name="student_class" required placeholder="Class (e.g. P4)" className={field} />
         </>)}
         <input name="email" type="email" required placeholder="Email" className={field} />
-        {mode !== "recovery" && <input name="password" type="password" required minLength={6} placeholder="Password" autoComplete={mode === "in" ? "current-password" : "new-password"} className={field} />}
-        {msg && <p role="status" className="text-sm font-semibold text-primary">{msg}</p>}
-        <Button type="submit" disabled={busy} className="w-full rounded-full">{busy ? "Please wait…" : mode === "in" ? "Sign in" : mode === "recovery" ? "Send recovery link" : "Create account"}</Button>
+        <input name="password" type="password" required minLength={6} placeholder="Password" className={field} />
+        {msg && <p className="text-sm font-semibold text-accent">{msg}</p>}
+        <button disabled={busy} className="w-full rounded-full bg-primary py-3 font-bold text-primary-foreground disabled:opacity-60">{busy ? "Please wait…" : mode === "in" ? "Sign in" : "Create account"}</button>
       </form>
-      {mode === "in" && <Button variant="link" onClick={() => { setMode("recovery"); setMsg(null); }} className="mt-3 px-0">Forgot password?</Button>}
-      <Button variant="link" onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(null); }} className="mt-4 block px-0 text-sm font-semibold">
+      <button onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(null); }} className="mt-4 text-sm font-semibold text-primary hover:underline">
         {mode === "in" ? "New here? Create an account" : "Already have an account? Sign in"}
-      </Button>
+      </button>
     </div>
   );
 }
@@ -132,7 +125,7 @@ function Results({ userId, isAdmin }: { userId: string; isAdmin: boolean }) {
               <thead className="bg-primary text-primary-foreground"><tr><th className="p-4">Subject</th><th className="p-4">Marks</th><th className="p-4">Grade</th><th className="p-4">Remarks</th></tr></thead>
               <tbody>
                 {shown.map((r) => (
-                  <tr key={r.id} className="border-t"><td className="p-4 font-semibold">{r.subject}</td><td className="p-4">{r.marks}</td><td className="p-4 font-bold text-primary">{r.grade ?? "—"}</td><td className="p-4 text-muted-foreground">{r.remarks ?? ""}</td></tr>
+                  <tr key={r.id} className="border-t"><td className="p-4 font-semibold">{r.subject}</td><td className="p-4">{r.marks}</td><td className="p-4 font-bold text-accent">{r.grade ?? "—"}</td><td className="p-4 text-muted-foreground">{r.remarks ?? ""}</td></tr>
                 ))}
               </tbody>
             </table>

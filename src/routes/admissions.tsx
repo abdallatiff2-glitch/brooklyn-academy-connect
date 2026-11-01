@@ -9,8 +9,6 @@ import { waLink } from "@/lib/site";
 export const Route = createFileRoute("/admissions")({
   head: () => ({
     meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
       { title: "Apply Online — Brooklyn Academy Admissions" },
       { name: "description", content: "Enrol your child at Brooklyn Academy Uganda. Submit an online application in minutes." },
       { property: "og:title", content: "Apply to Brooklyn Academy" },
@@ -90,7 +88,7 @@ function Admissions() {
           </form>
         )}
         <aside className="space-y-4">
-          <div className="rounded-2xl bg-secondary p-6 text-secondary-foreground">
+          <div className="rounded-2xl bg-primary p-6 text-primary-foreground">
             <h3 className="text-xl font-bold">How it works</h3>
             <ol className="mt-4 space-y-3 text-sm opacity-90">
               <li>1. Submit the online application</li>

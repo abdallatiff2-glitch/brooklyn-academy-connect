@@ -13,8 +13,6 @@ import p3 from "@/assets/pupil-girl.jpg.asset.json";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
       { title: "Photo Gallery — Brooklyn Academy" },
       { name: "description", content: "Moments from classrooms, celebrations and everyday life at Brooklyn Academy Uganda." },
       { property: "og:title", content: "Brooklyn Academy Photo Gallery" },
