@@ -11,3 +11,4 @@
 
 - School contact details and WhatsApp number live in src/lib/site.ts; all WhatsApp links use waLink() so the number changes in one place.
 - Admin access is granted via the user_roles table (role=admin); new sign-ups get the student role by trigger.
+- Shared subtitle typography is defined globally for h2–h4 and eyebrow labels; keep their backgrounds light to preserve black text contrast.

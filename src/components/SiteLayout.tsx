@@ -29,7 +29,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <img src={logo.url} alt="Brooklyn Academy crest" className="h-11 w-11 rounded-full object-contain" />
             <div className="leading-tight">
               <div className="font-display text-lg font-bold text-primary">Brooklyn Academy</div>
-              <div className="text-[10px] font-bold uppercase tracking-widest text-accent">Elementary School</div>
+              <div className="font-subtitle text-[10px] font-bold uppercase text-subtitle">Elementary School</div>
             </div>
           </Link>
           <nav className="hidden items-center gap-6 md:flex">
@@ -56,7 +56,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="bg-primary text-primary-foreground">
+      <footer className="bg-secondary text-secondary-foreground">
         <div className="container-x grid gap-10 py-14 md:grid-cols-3">
           <div>
             <div className="flex items-center gap-3">
