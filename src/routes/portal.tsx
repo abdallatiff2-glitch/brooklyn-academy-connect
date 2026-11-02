@@ -67,9 +67,22 @@ function AuthForm() {
         {msg && <p className="text-sm font-semibold text-accent">{msg}</p>}
         <button disabled={busy} className="w-full rounded-full bg-primary py-3 font-bold text-primary-foreground disabled:opacity-60">{busy ? "Please wait…" : mode === "in" ? "Sign in" : "Create account"}</button>
       </form>
-      <button onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(null); }} className="mt-4 text-sm font-semibold text-primary hover:underline">
+      <button onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(null); }} className="mt-4 block text-sm font-semibold text-primary hover:underline">
         {mode === "in" ? "New here? Create an account" : "Already have an account? Sign in"}
       </button>
+      {mode === "in" && (
+        <button
+          onClick={async () => {
+            const email = (document.querySelector('input[name="email"]') as HTMLInputElement | null)?.value.trim();
+            if (!email) return setMsg("Type your email above first, then tap Forgot password.");
+            const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
+            setMsg(error ? error.message : "If that account exists, a reset link has been sent to your email.");
+          }}
+          className="mt-2 block text-sm font-semibold text-muted-foreground hover:underline"
+        >
+          Forgot password?
+        </button>
+      )}
     </div>
   );
 }
