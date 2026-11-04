@@ -38,7 +38,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 {n.label}
               </Link>
             ))}
-            <Link to="/portal" className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground hover:opacity-90">Student Portal</Link>
+            <Link to="/login" className="rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground hover:opacity-90">Sign in</Link>
           </nav>
           <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
             {open ? <X /> : <Menu />}
@@ -49,7 +49,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             {NAV.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2 font-semibold hover:bg-muted">{n.label}</Link>
             ))}
-            <Link to="/portal" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-primary px-4 py-2 text-center font-bold text-primary-foreground">Student Portal</Link>
+            <Link to="/login" onClick={() => setOpen(false)} className="mt-2 rounded-full bg-primary px-4 py-2 text-center font-bold text-primary-foreground">Sign in</Link>
           </nav>
         )}
       </header>
@@ -71,7 +71,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <ul className="mt-4 space-y-2 text-sm opacity-90">
               {NAV.map((n) => <li key={n.to}><Link to={n.to} className="hover:text-gold">{n.label}</Link></li>)}
               <li><Link to="/portal" className="hover:text-gold">Student Portal</Link></li>
-              <li><Link to="/admin" className="hover:text-gold">Admin Login</Link></li>
+              <li><Link to="/login" className="hover:text-gold">Staff &amp; Admin Login</Link></li>
             </ul>
           </div>
           <div>
