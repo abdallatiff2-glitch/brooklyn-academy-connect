@@ -38,8 +38,9 @@ function Admin() {
   const { user, isAdmin, loading } = useAuth();
   const [tab, setTab] = useState<"results" | "apps">("results");
   if (loading) return <SiteLayout><p className="container-x py-16">Loading…</p></SiteLayout>;
-  if (!user || !isAdmin) return (
-    <SiteLayout><div className="container-x py-20 text-center"><h1 className="text-3xl font-bold text-primary">Staff only</h1><p className="mt-2 text-muted-foreground">Sign in with a staff account to continue.</p><Link to="/portal" className="mt-6 inline-block rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground">Go to sign in</Link></div></SiteLayout>
+  if (!user) return <SiteLayout><section className="container-x py-16"><AdminLogin /></section></SiteLayout>;
+  if (!isAdmin) return (
+    <SiteLayout><div className="container-x py-20 text-center"><h1 className="text-3xl font-bold text-primary">Staff only</h1><p className="mt-2 text-muted-foreground">You're signed in as {user.email}, which doesn't have staff access.</p><button onClick={() => supabase.auth.signOut()} className="mt-6 inline-block rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground">Sign out and use a staff account</button></div></SiteLayout>
   );
   return (
     <SiteLayout>
@@ -53,6 +54,59 @@ function Admin() {
         {tab === "results" ? <ResultsAdmin /> : <AppsAdmin />}
       </section>
     </SiteLayout>
+  );
+}
+
+function AdminLogin() {
+  const [mode, setMode] = useState<"in" | "setup">("in");
+  const [msg, setMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [email, setEmail] = useState("");
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.currentTarget)) as { password: string; confirm?: string };
+    setMsg(null);
+    if (mode === "setup" && f.password !== f.confirm) return setMsg("Passwords do not match.");
+    setBusy(true);
+    if (mode === "in") {
+      const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: f.password });
+      if (error) setMsg(error.message === "Email not confirmed" ? "Please click the confirmation link in your email first." : "Wrong email or password. Use 'Forgot password?' if needed, or set up the account first.");
+    } else {
+      const { error } = await supabase.auth.signUp({
+        email: email.trim(), password: f.password,
+        options: { emailRedirectTo: `${window.location.origin}/admin`, data: { full_name: "School Administrator" } },
+      });
+      setMsg(error ? error.message : "Account created. Check your email inbox (and spam) for the confirmation link, then sign in here.");
+      if (!error) setMode("in");
+    }
+    setBusy(false);
+  }
+
+  async function forgot() {
+    if (!email.trim()) return setMsg("Type your staff email above first.");
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password` });
+    setMsg(error ? error.message : "If that account exists, a reset link has been sent to your email.");
+  }
+
+  return (
+    <div className="mx-auto max-w-md rounded-3xl bg-card p-8 shadow-soft">
+      <p className="eyebrow">Staff area</p>
+      <h1 className="mt-2 text-3xl font-bold text-primary">{mode === "in" ? "Admin login" : "Set up admin account"}</h1>
+      <p className="mt-1 text-sm text-muted-foreground">{mode === "in" ? "Sign in with your staff email to manage results and applications." : "First time? Create the admin account using your approved staff email."}</p>
+      <form onSubmit={submit} className="mt-6 space-y-3">
+        <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required placeholder="Staff email" className={field} />
+        <input name="password" type="password" required minLength={6} placeholder="Password" className={field} />
+        {mode === "setup" && <input name="confirm" type="password" required minLength={6} placeholder="Confirm password" className={field} />}
+        {msg && <p className="text-sm font-semibold text-accent">{msg}</p>}
+        <button disabled={busy} className="w-full rounded-full bg-primary py-3 font-bold text-primary-foreground disabled:opacity-60">{busy ? "Please wait…" : mode === "in" ? "Sign in as admin" : "Create admin account"}</button>
+      </form>
+      {mode === "in" && <button onClick={forgot} className="mt-4 block text-sm font-semibold text-muted-foreground hover:underline">Forgot password?</button>}
+      <button onClick={() => { setMode(mode === "in" ? "setup" : "in"); setMsg(null); }} className="mt-2 block text-sm font-semibold text-primary hover:underline">
+        {mode === "in" ? "First time? Set up the admin account" : "Already set up? Sign in"}
+      </button>
+      <Link to="/portal" className="mt-4 block text-xs text-muted-foreground hover:underline">Student or parent? Go to the Student Portal</Link>
+    </div>
   );
 }
 
