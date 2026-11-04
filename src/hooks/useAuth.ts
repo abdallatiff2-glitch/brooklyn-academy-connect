@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 export function useAuth() {
   const [session, setSession] = useState<Session | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [roles, setRoles] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -14,11 +14,13 @@ export function useAuth() {
   }, []);
 
   useEffect(() => {
-    if (!session) { setIsAdmin(false); return; }
+    if (!session) { setRoles([]); return; }
     supabase.from("user_roles").select("role").eq("user_id", session.user.id).then(({ data }) => {
-      setIsAdmin(!!data?.some((r) => r.role === "admin"));
+      setRoles((data ?? []).map((r) => r.role as string));
     });
   }, [session]);
 
-  return { session, user: session?.user ?? null, isAdmin, loading };
+  const isAdmin = roles.includes("admin");
+  const isStaff = isAdmin || roles.includes("staff");
+  return { session, user: session?.user ?? null, roles, isAdmin, isStaff, loading };
 }
