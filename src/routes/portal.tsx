@@ -83,6 +83,7 @@ function AuthForm() {
           Forgot password?
         </button>
       )}
+      <Link to="/admin" className="mt-4 block text-sm font-semibold text-primary hover:underline">Staff? Go to Admin login</Link>
     </div>
   );
 }

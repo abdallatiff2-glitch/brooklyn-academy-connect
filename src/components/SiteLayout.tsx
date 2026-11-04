@@ -71,6 +71,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <ul className="mt-4 space-y-2 text-sm opacity-90">
               {NAV.map((n) => <li key={n.to}><Link to={n.to} className="hover:text-gold">{n.label}</Link></li>)}
               <li><Link to="/portal" className="hover:text-gold">Student Portal</Link></li>
+              <li><Link to="/admin" className="hover:text-gold">Admin Login</Link></li>
             </ul>
           </div>
           <div>
