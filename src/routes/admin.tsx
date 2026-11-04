@@ -35,23 +35,26 @@ const resultSchema = z.object({
 });
 
 function Admin() {
-  const { user, isAdmin, loading } = useAuth();
-  const [tab, setTab] = useState<"results" | "apps">("results");
+  const { user, isAdmin, isStaff, loading } = useAuth();
+  const [tab, setTab] = useState<"results" | "apps" | "accounts">("results");
   if (loading) return <SiteLayout><p className="container-x py-16">Loading…</p></SiteLayout>;
   if (!user) return <SiteLayout><section className="container-x py-16"><AdminLogin /></section></SiteLayout>;
-  if (!isAdmin) return (
+  if (!isStaff) return (
     <SiteLayout><div className="container-x py-20 text-center"><h1 className="text-3xl font-bold text-primary">Staff only</h1><p className="mt-2 text-muted-foreground">You're signed in as {user.email}, which doesn't have staff access.</p><button onClick={() => supabase.auth.signOut()} className="mt-6 inline-block rounded-full bg-primary px-6 py-3 font-bold text-primary-foreground">Sign out and use a staff account</button></div></SiteLayout>
   );
   return (
     <SiteLayout>
       <section className="container-x py-12">
-        <h1 className="text-4xl font-bold text-primary">Staff admin</h1>
-        <div className="mt-6 flex gap-2">
-          {(["results", "apps"] as const).map((t) => (
-            <button key={t} onClick={() => setTab(t)} className={`rounded-full px-4 py-2 text-sm font-bold ${tab === t ? "bg-primary text-primary-foreground" : "bg-secondary"}`}>{t === "results" ? "Enter results" : "Applications"}</button>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="text-4xl font-bold text-primary">{isAdmin ? "Administrator" : "Staff"} area</h1>
+          <button onClick={() => supabase.auth.signOut()} className="rounded-full border px-4 py-2 text-sm font-semibold">Sign out</button>
+        </div>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {(isAdmin ? (["results", "apps", "accounts"] as const) : (["results"] as const)).map((t) => (
+            <button key={t} onClick={() => setTab(t)} className={`rounded-full px-4 py-2 text-sm font-bold ${tab === t ? "bg-primary text-primary-foreground" : "bg-secondary"}`}>{t === "results" ? "Enter results" : t === "apps" ? "Applications" : "All accounts"}</button>
           ))}
         </div>
-        {tab === "results" ? <ResultsAdmin /> : <AppsAdmin />}
+        {tab === "results" || !isAdmin ? <ResultsAdmin /> : tab === "apps" ? <AppsAdmin /> : <AccountsAdmin selfId={user.id} />}
       </section>
     </SiteLayout>
   );
@@ -139,6 +142,81 @@ function ResultsAdmin() {
       {msg && <p className="text-sm font-semibold text-accent md:col-span-3">{msg}</p>}
       <button className="rounded-full bg-primary py-3 font-bold text-primary-foreground md:col-span-3">Save result</button>
     </form>
+  );
+}
+
+type Account = { id: string; full_name: string; email: string | null; student_class: string | null; created_at: string; role: string };
+type Res = { id: string; year: number; term: string; subject: string; marks: number; grade: string | null };
+
+function AccountsAdmin({ selfId }: { selfId: string }) {
+  const [accounts, setAccounts] = useState<Account[]>([]);
+  const [open, setOpen] = useState<string | null>(null);
+  const [results, setResults] = useState<Res[]>([]);
+  const [msg, setMsg] = useState<string | null>(null);
+
+  async function load() {
+    const [{ data: p }, { data: r }] = await Promise.all([
+      supabase.from("profiles").select("id, full_name, email, student_class, created_at").order("created_at", { ascending: false }),
+      supabase.from("user_roles").select("user_id, role"),
+    ]);
+    const rank = ["admin", "staff", "student"];
+    setAccounts((p ?? []).map((a) => {
+      const mine = (r ?? []).filter((x) => x.user_id === a.id).map((x) => x.role as string);
+      return { ...a, role: rank.find((k) => mine.includes(k)) ?? "student" };
+    }));
+  }
+  useEffect(() => { load(); }, []);
+
+  async function setRole(id: string, role: string) {
+    setMsg(null);
+    const del = await supabase.from("user_roles").delete().eq("user_id", id).in("role", ["admin", "staff", "student"]);
+    if (del.error) return setMsg(del.error.message);
+    const ins = await supabase.from("user_roles").insert({ user_id: id, role: role as "admin" | "staff" | "student" });
+    setMsg(ins.error ? ins.error.message : "Role updated.");
+    load();
+  }
+
+  async function toggle(id: string) {
+    if (open === id) return setOpen(null);
+    setOpen(id);
+    const { data } = await supabase.from("results").select("id, year, term, subject, marks, grade").eq("student_id", id).order("year", { ascending: false });
+    setResults((data as Res[]) ?? []);
+  }
+
+  return (
+    <div className="mt-6 space-y-3">
+      {msg && <p className="text-sm font-semibold text-accent">{msg}</p>}
+      <div className="overflow-x-auto rounded-2xl bg-card shadow-soft">
+        <table className="w-full text-left text-sm">
+          <thead className="bg-primary text-primary-foreground"><tr><th className="p-3">Name</th><th className="p-3">Email</th><th className="p-3">Class</th><th className="p-3">Role</th><th className="p-3"></th></tr></thead>
+          <tbody>
+            {accounts.length === 0 && <tr><td colSpan={5} className="p-6 text-center text-muted-foreground">No accounts yet.</td></tr>}
+            {accounts.map((a) => (
+              <>
+                <tr key={a.id} className="border-t">
+                  <td className="p-3 font-semibold">{a.full_name || "—"}</td>
+                  <td className="p-3">{a.email}</td>
+                  <td className="p-3">{a.student_class ?? ""}</td>
+                  <td className="p-3">
+                    <select value={a.role} disabled={a.id === selfId} onChange={(e) => setRole(a.id, e.target.value)} className="rounded-lg border border-input bg-card px-2 py-1">
+                      <option value="student">Student</option><option value="staff">Staff</option><option value="admin">Administrator</option>
+                    </select>
+                  </td>
+                  <td className="p-3"><button onClick={() => toggle(a.id)} className="font-bold text-primary hover:underline">{open === a.id ? "Hide" : "View results"}</button></td>
+                </tr>
+                {open === a.id && (
+                  <tr key={a.id + "-r"} className="bg-secondary/40"><td colSpan={5} className="p-3">
+                    {results.length === 0 ? <span className="text-muted-foreground">No results for this account.</span> : (
+                      <ul className="grid gap-1 sm:grid-cols-2">{results.map((r) => <li key={r.id}>{r.year} · {r.term} — <b>{r.subject}</b>: {r.marks} ({r.grade ?? "—"})</li>)}</ul>
+                    )}
+                  </td></tr>
+                )}
+              </>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }
 
