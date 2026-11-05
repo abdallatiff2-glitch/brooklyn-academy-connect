@@ -10,6 +10,8 @@ export const Route = createFileRoute("/academics")({
       { name: "description", content: "Pre-primary and primary programmes, creative arts, sports and modern facilities at Brooklyn Academy Uganda." },
       { property: "og:title", content: "Academics at Brooklyn Academy" },
       { property: "og:description", content: "Hybrid curriculum from pre-primary through primary, with arts, sports and more." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Academics,
@@ -37,7 +39,7 @@ function Academics() {
           </div>
         ))}
       </section>
-      <section className="container-x pb-16"><img src={cls.url} alt="Pupils learning in class" loading="lazy" className="aspect-[16/7] w-full rounded-3xl object-cover shadow-soft" /></section>
+      <section className="container-x pb-16"><img src={cls.url} alt="Pupils learning in class" loading="lazy" className="h-auto w-full rounded-3xl shadow-soft" /></section>
       <section className="bg-secondary py-16">
         <div className="container-x">
           <h2 className="text-3xl font-bold text-primary">School hours</h2>

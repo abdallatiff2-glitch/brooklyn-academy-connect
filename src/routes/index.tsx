@@ -14,6 +14,10 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Brooklyn Academy is a hybrid elementary school on Kampala–Mityana Road blending local and international curricula. Apply online today." },
       { property: "og:title", content: "Brooklyn Academy Uganda — Strive and Shine" },
       { property: "og:description", content: "Hybrid elementary education nurturing disciplined, confident global citizens." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: hero },
+      { name: "twitter:image", content: hero },
     ],
   }),
   component: Home,
@@ -33,8 +37,8 @@ const events = [
 function Home() {
   return (
     <SiteLayout>
-      <section className="relative">
-        <img src={hero} alt="Brooklyn Academy pupils in uniform" className="h-[46vh] max-h-[480px] min-h-[300px] w-full object-cover" />
+      <section className="relative bg-secondary">
+        <img src={hero} alt="Brooklyn Academy pupils in uniform" className="h-auto max-h-[600px] w-full object-contain" />
       </section>
 
       <section className="bg-primary py-12 text-primary-foreground md:py-14">
@@ -60,7 +64,7 @@ function Home() {
       </section>
 
       <section className="container-x grid items-center gap-12 py-24 md:grid-cols-2">
-        <img src={arts} alt="Brooklyn Academy pupil" loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
+        <img src={arts} alt="Brooklyn Academy pupil" loading="lazy" className="h-auto w-full rounded-3xl shadow-soft" />
         <div>
           <p className="eyebrow">Why Brooklyn</p>
           <h2 className="mt-3 text-4xl font-bold text-primary">Education that reflects the real world</h2>
