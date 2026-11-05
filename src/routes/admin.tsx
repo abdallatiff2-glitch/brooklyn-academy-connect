@@ -101,7 +101,7 @@ function AdminLogin() {
         <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required placeholder="Staff email" className={field} />
         <input name="password" type="password" required minLength={6} placeholder="Password" className={field} />
         {mode === "setup" && <input name="confirm" type="password" required minLength={6} placeholder="Confirm password" className={field} />}
-        {msg && <p className="text-sm font-semibold text-accent">{msg}</p>}
+        {msg && <p className="text-sm font-semibold text-accent-deep">{msg}</p>}
         <button disabled={busy} className="w-full rounded-full bg-primary py-3 font-bold text-primary-foreground disabled:opacity-60">{busy ? "Please wait…" : mode === "in" ? "Sign in as admin" : "Create admin account"}</button>
       </form>
       {mode === "in" && <button onClick={forgot} className="mt-4 block text-sm font-semibold text-muted-foreground hover:underline">Forgot password?</button>}
@@ -139,7 +139,7 @@ function ResultsAdmin() {
       <input name="subject" placeholder="Subject (e.g. Mathematics)" className={field} />
       <input name="marks" type="number" min={0} max={100} placeholder="Marks /100" className={field} />
       <input name="remarks" placeholder="Remarks" className={`${field} md:col-span-2`} />
-      {msg && <p className="text-sm font-semibold text-accent md:col-span-3">{msg}</p>}
+      {msg && <p className="text-sm font-semibold text-accent-deep md:col-span-3">{msg}</p>}
       <button className="rounded-full bg-primary py-3 font-bold text-primary-foreground md:col-span-3">Save result</button>
     </form>
   );
@@ -185,7 +185,7 @@ function AccountsAdmin({ selfId }: { selfId: string }) {
 
   return (
     <div className="mt-6 space-y-3">
-      {msg && <p className="text-sm font-semibold text-accent">{msg}</p>}
+      {msg && <p className="text-sm font-semibold text-accent-deep">{msg}</p>}
       <div className="overflow-x-auto rounded-2xl bg-card shadow-soft">
         <table className="w-full text-left text-sm">
           <thead className="bg-primary text-primary-foreground"><tr><th className="p-3">Name</th><th className="p-3">Email</th><th className="p-3">Class</th><th className="p-3">Role</th><th className="p-3"></th></tr></thead>

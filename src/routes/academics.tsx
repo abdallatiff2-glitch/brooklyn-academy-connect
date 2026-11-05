@@ -16,8 +16,8 @@ export const Route = createFileRoute("/academics")({
 });
 
 const items = [
-  { icon: Baby, t: "Pre-Primary", d: "Baby, Middle and Top class — play-based foundations in literacy, numeracy and social skills." },
-  { icon: School, t: "Primary (P1–P7)", d: "The Ugandan curriculum enriched with international modules and project-based learning." },
+  { icon: Baby, t: "Pre-Primary", d: "KGI Dewey, KGII Plato and KGIII Aristotle — play-based foundations in literacy, numeracy and social skills." },
+  { icon: School, t: "Primary", d: "GI Socrates and GII Hobbes through G7 — the Ugandan curriculum enriched with international modules and project-based learning." },
   { icon: Palette, t: "Creative Arts", d: "Drawing, painting, craft and Creativity Day — learning is fun at Brooklyn." },
   { icon: Trophy, t: "Sports & Games", d: "Our soccer academy, athletics and the annual Media Sports Gala." },
   { icon: Monitor, t: "Digital Learning", d: "Hybrid lessons and 600+ learning videos to support every learner." },
@@ -31,7 +31,7 @@ function Academics() {
       <section className="container-x grid gap-5 py-20 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((i) => (
           <div key={i.t} className="rounded-2xl border bg-card p-7 transition hover:shadow-soft">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary"><i.icon className="h-6 w-6 text-accent" /></div>
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary"><i.icon className="h-6 w-6 text-accent-deep" /></div>
             <h3 className="mt-5 text-xl font-bold text-primary">{i.t}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{i.d}</p>
           </div>

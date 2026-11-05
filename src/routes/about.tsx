@@ -45,7 +45,7 @@ function About() {
                   {n!.split(" ").map((x) => x[0]).slice(0, 2).join("")}
                 </div>
                 <div className="mt-4 font-bold text-primary">{n}</div>
-                <div className="text-sm text-accent">{r}</div>
+                <div className="text-sm text-accent-deep">{r}</div>
               </div>
             ))}
           </div>

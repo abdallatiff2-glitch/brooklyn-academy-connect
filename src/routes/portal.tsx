@@ -4,6 +4,7 @@ import { LogOut, GraduationCap } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { CLASSES } from "@/lib/classes";
 
 export const Route = createFileRoute("/portal")({
   head: () => ({
@@ -54,17 +55,20 @@ function AuthForm() {
 
   return (
     <div className="mx-auto max-w-md rounded-3xl bg-card p-8 shadow-soft">
-      <GraduationCap className="h-10 w-10 text-accent" />
+      <GraduationCap className="h-10 w-10 text-accent-deep" />
       <h1 className="mt-3 text-3xl font-bold text-primary">Student Portal</h1>
       <p className="mt-1 text-sm text-muted-foreground">{mode === "in" ? "Sign in to view results and marks." : "Create a student/parent account."}</p>
       <form onSubmit={submit} className="mt-6 space-y-3">
         {mode === "up" && (<>
           <input name="full_name" required placeholder="Student full name" className={field} />
-          <input name="student_class" required placeholder="Class (e.g. P4)" className={field} />
+          <select name="student_class" required defaultValue="" className={field}>
+            <option value="" disabled>Select class</option>
+            {CLASSES.map((c) => <option key={c}>{c}</option>)}
+          </select>
         </>)}
         <input name="email" type="email" required placeholder="Email" className={field} />
         <input name="password" type="password" required minLength={6} placeholder="Password" className={field} />
-        {msg && <p className="text-sm font-semibold text-accent">{msg}</p>}
+        {msg && <p className="text-sm font-semibold text-accent-deep">{msg}</p>}
         <button disabled={busy} className="w-full rounded-full bg-primary py-3 font-bold text-primary-foreground disabled:opacity-60">{busy ? "Please wait…" : mode === "in" ? "Sign in" : "Create account"}</button>
       </form>
       <button onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(null); }} className="mt-4 block text-sm font-semibold text-primary hover:underline">
@@ -139,7 +143,7 @@ function Results({ userId, isAdmin }: { userId: string; isAdmin: boolean }) {
               <thead className="bg-primary text-primary-foreground"><tr><th className="p-4">Subject</th><th className="p-4">Marks</th><th className="p-4">Grade</th><th className="p-4">Remarks</th></tr></thead>
               <tbody>
                 {shown.map((r) => (
-                  <tr key={r.id} className="border-t"><td className="p-4 font-semibold">{r.subject}</td><td className="p-4">{r.marks}</td><td className="p-4 font-bold text-accent">{r.grade ?? "—"}</td><td className="p-4 text-muted-foreground">{r.remarks ?? ""}</td></tr>
+                  <tr key={r.id} className="border-t"><td className="p-4 font-semibold">{r.subject}</td><td className="p-4">{r.marks}</td><td className="p-4 font-bold text-accent-deep">{r.grade ?? "—"}</td><td className="p-4 text-muted-foreground">{r.remarks ?? ""}</td></tr>
                 ))}
               </tbody>
             </table>
