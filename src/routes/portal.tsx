@@ -4,6 +4,7 @@ import { LogOut, GraduationCap } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { CLASSES } from "@/lib/classes";
 
 export const Route = createFileRoute("/portal")({
   head: () => ({
