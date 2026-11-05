@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { z } from "zod";
 import { SiteLayout } from "@/components/SiteLayout";
 import { supabase } from "@/integrations/supabase/client";
@@ -192,7 +192,7 @@ function AccountsAdmin({ selfId }: { selfId: string }) {
           <tbody>
             {accounts.length === 0 && <tr><td colSpan={5} className="p-6 text-center text-muted-foreground">No accounts yet.</td></tr>}
             {accounts.map((a) => (
-              <>
+              <Fragment key={a.id}>
                 <tr key={a.id} className="border-t">
                   <td className="p-3 font-semibold">{a.full_name || "—"}</td>
                   <td className="p-3">{a.email}</td>
@@ -211,7 +211,7 @@ function AccountsAdmin({ selfId }: { selfId: string }) {
                     )}
                   </td></tr>
                 )}
-              </>
+              </Fragment>
             ))}
           </tbody>
         </table>
