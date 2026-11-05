@@ -19,7 +19,7 @@ export const Route = createFileRoute("/admissions")({
   component: Admissions,
 });
 
-const CLASSES = ["Baby Class", "Middle Class", "Top Class", "P1", "P2", "P3", "P4", "P5", "P6", "P7"];
+const CLASSES_LIST = CLASSES;
 
 const schema = z.object({
   child_name: z.string().trim().min(2, "Enter the child's name").max(120),

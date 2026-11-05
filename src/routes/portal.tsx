@@ -60,7 +60,10 @@ function AuthForm() {
       <form onSubmit={submit} className="mt-6 space-y-3">
         {mode === "up" && (<>
           <input name="full_name" required placeholder="Student full name" className={field} />
-          <input name="student_class" required placeholder="Class (e.g. P4)" className={field} />
+          <select name="student_class" required defaultValue="" className={field}>
+            <option value="" disabled>Select class</option>
+            {CLASSES.map((c) => <option key={c}>{c}</option>)}
+          </select>
         </>)}
         <input name="email" type="email" required placeholder="Email" className={field} />
         <input name="password" type="password" required minLength={6} placeholder="Password" className={field} />
