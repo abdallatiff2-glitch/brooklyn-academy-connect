@@ -34,10 +34,10 @@ function Home() {
   return (
     <SiteLayout>
       <section className="relative">
-        <img src={hero} alt="Brooklyn Academy pupils in uniform" className="h-[52vh] max-h-[540px] min-h-[320px] w-full object-cover" />
+        <img src={hero} alt="Brooklyn Academy pupils in uniform" className="h-[46vh] max-h-[480px] min-h-[300px] w-full object-cover" />
       </section>
 
-      <section className="bg-primary py-16 text-primary-foreground md:py-20">
+      <section className="bg-primary py-12 text-primary-foreground md:py-14">
         <div className="container-x">
           <p className="eyebrow text-gold">When your dreams meet a chance</p>
           <h1 className="mt-4 max-w-3xl text-5xl font-bold leading-[1.05] md:text-7xl">Strive and <em className="text-gold">Shine</em>.</h1>
