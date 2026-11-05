@@ -42,7 +42,7 @@ function Home() {
           <p className="eyebrow text-gold">When your dreams meet a chance</p>
           <h1 className="mt-4 max-w-3xl text-5xl font-bold leading-[1.05] md:text-7xl">Strive and <em className="text-gold">Shine</em>.</h1>
           <p className="mt-6 max-w-xl text-lg text-primary-foreground/85">We don't just prepare learners for the next grade — we prepare them for the next stage of their lives.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-col items-start gap-3 pb-2 sm:flex-row sm:items-center">
             <Link to="/admissions" className="rounded-full bg-accent px-6 py-3 font-bold text-accent-foreground shadow-soft hover:opacity-90">Apply online</Link>
             <a href={waLink()} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-full bg-whatsapp px-6 py-3 font-bold text-whatsapp-foreground hover:opacity-90"><MessageCircle className="h-4 w-4" /> WhatsApp us</a>
           </div>
