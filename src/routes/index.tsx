@@ -38,7 +38,7 @@ function Home() {
   return (
     <SiteLayout>
       <section className="relative bg-secondary">
-        <img src={hero} alt="Brooklyn Academy pupils in uniform" className="h-auto max-h-[600px] w-full object-contain" />
+        <img src={hero} alt="Brooklyn Academy pupils in uniform" className="h-[78vh] max-h-[820px] min-h-[440px] w-full object-cover object-[50%_12%]" />
       </section>
 
       <section className="bg-primary py-12 text-primary-foreground md:py-14">
