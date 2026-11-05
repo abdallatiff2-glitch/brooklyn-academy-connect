@@ -51,13 +51,13 @@ function Login() {
     <SiteLayout>
       <section className="container-x py-16">
         <div className="mx-auto max-w-md rounded-3xl bg-card p-8 shadow-soft">
-          <KeyRound className="h-10 w-10 text-accent" />
+          <KeyRound className="h-10 w-10 text-accent-deep" />
           <h1 className="mt-3 text-3xl font-bold text-primary">Sign in</h1>
           <p className="mt-1 text-sm text-muted-foreground">One login for administrators, staff and students. You'll be taken to the right area automatically.</p>
           <form onSubmit={submit} className="mt-6 space-y-3">
             <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required placeholder="Email" className={field} />
             <input name="password" type="password" required minLength={6} placeholder="Password" className={field} />
-            {msg && <p className="text-sm font-semibold text-accent">{msg}</p>}
+            {msg && <p className="text-sm font-semibold text-accent-deep">{msg}</p>}
             <button disabled={busy} className="w-full rounded-full bg-primary py-3 font-bold text-primary-foreground disabled:opacity-60">{busy ? "Please wait…" : "Sign in"}</button>
           </form>
           <button onClick={forgot} className="mt-4 block text-sm font-semibold text-muted-foreground hover:underline">Forgot password?</button>

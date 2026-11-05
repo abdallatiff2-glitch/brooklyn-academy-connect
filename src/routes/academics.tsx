@@ -31,7 +31,7 @@ function Academics() {
       <section className="container-x grid gap-5 py-20 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((i) => (
           <div key={i.t} className="rounded-2xl border bg-card p-7 transition hover:shadow-soft">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary"><i.icon className="h-6 w-6 text-accent" /></div>
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-secondary"><i.icon className="h-6 w-6 text-accent-deep" /></div>
             <h3 className="mt-5 text-xl font-bold text-primary">{i.t}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{i.d}</p>
           </div>

@@ -51,7 +51,7 @@ function Home() {
       <section className="container-x -mt-10 relative grid gap-4 md:grid-cols-3">
         {pillars.map((p) => (
           <div key={p.title} className="rounded-2xl bg-card p-7 shadow-soft">
-            <p.icon className="h-8 w-8 text-accent" />
+            <p.icon className="h-8 w-8 text-accent-deep" />
             <h3 className="mt-4 text-xl font-bold text-primary">{p.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{p.text}</p>
           </div>
@@ -72,7 +72,7 @@ function Home() {
               </div>
             ))}
           </div>
-          <Link to="/about" className="mt-8 inline-block font-bold text-accent hover:underline">More about us →</Link>
+          <Link to="/about" className="mt-8 inline-block font-bold text-accent-deep hover:underline">More about us →</Link>
         </div>
       </section>
 

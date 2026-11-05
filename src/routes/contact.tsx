@@ -31,7 +31,7 @@ function Contact() {
             const Icon = I as typeof MapPin;
             return (
               <div key={t as string} className="flex gap-4 rounded-2xl border bg-card p-5">
-                <Icon className="h-6 w-6 shrink-0 text-accent" />
+                <Icon className="h-6 w-6 shrink-0 text-accent-deep" />
                 <div><div className="font-bold text-primary">{t as string}</div><div className="text-sm text-muted-foreground">{v as string}</div></div>
               </div>
             );

@@ -45,7 +45,7 @@ function ResetPassword() {
           <form onSubmit={submit} className="mt-6 space-y-3">
             <input name="password" type="password" required minLength={6} placeholder="New password" className={field} />
             <input name="confirm" type="password" required minLength={6} placeholder="Confirm password" className={field} />
-            {msg && <p className="text-sm font-semibold text-accent">{msg}</p>}
+            {msg && <p className="text-sm font-semibold text-accent-deep">{msg}</p>}
             <button disabled={busy} className="w-full rounded-full bg-primary py-3 font-bold text-primary-foreground disabled:opacity-60">{busy ? "Please wait…" : "Update password"}</button>
           </form>
         </div>
