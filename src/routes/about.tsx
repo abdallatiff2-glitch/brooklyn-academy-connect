@@ -11,6 +11,8 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "Meet the leaders and teachers of Brooklyn Academy, a hybrid elementary school on Kampala–Mityana Road." },
       { property: "og:title", content: "About Brooklyn Academy" },
       { property: "og:description", content: "Our mission, values and the team behind Brooklyn Academy Uganda." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: About,
@@ -33,7 +35,7 @@ function About() {
           </div>
         ))}
       </section>
-      <section className="container-x pb-20"><img src={girl.url} alt="Brooklyn Academy pupil" loading="lazy" className="aspect-[16/7] w-full rounded-3xl object-cover shadow-soft" /></section>
+      <section className="container-x pb-20"><img src={girl.url} alt="Brooklyn Academy pupil" loading="lazy" className="h-auto w-full rounded-3xl shadow-soft" /></section>
       <section className="bg-secondary py-20">
         <div className="container-x">
           <p className="eyebrow">Meet our experts</p>
