@@ -26,6 +26,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-deep: var(--accent-deep);
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
   --color-whatsapp: var(--whatsapp);
@@ -51,8 +52,9 @@
   --secondary-foreground: oklch(0.28 0.1 265);
   --muted: oklch(0.95 0.015 85);
   --muted-foreground: oklch(0.48 0.04 265);
-  --accent: oklch(0.58 0.22 27);
-  --accent-foreground: oklch(0.99 0 0);
+  --accent: oklch(0.72 0.12 232);
+  --accent-foreground: oklch(0.28 0.1 265);
+  --accent-deep: oklch(0.53 0.15 245);
   --gold: oklch(0.74 0.14 80);
   --gold-foreground: oklch(0.22 0.07 265);
   --whatsapp: oklch(0.68 0.17 150);
@@ -75,4 +77,4 @@
 @utility hero-overlay { background: var(--gradient-hero); }
 @utility shadow-soft { box-shadow: var(--shadow-soft); }
 @utility container-x { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
-@utility eyebrow { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+@utility eyebrow { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-deep); }
