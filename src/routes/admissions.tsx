@@ -4,6 +4,7 @@ import { z } from "zod";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { SiteLayout, PageHero } from "@/components/SiteLayout";
 import { supabase } from "@/integrations/supabase/client";
+import { CLASSES } from "@/lib/classes";
 import { waLink } from "@/lib/site";
 
 export const Route = createFileRoute("/admissions")({

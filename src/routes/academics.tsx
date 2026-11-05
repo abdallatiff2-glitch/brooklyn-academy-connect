@@ -16,8 +16,8 @@ export const Route = createFileRoute("/academics")({
 });
 
 const items = [
-  { icon: Baby, t: "Pre-Primary", d: "Baby, Middle and Top class — play-based foundations in literacy, numeracy and social skills." },
-  { icon: School, t: "Primary (P1–P7)", d: "The Ugandan curriculum enriched with international modules and project-based learning." },
+  { icon: Baby, t: "Pre-Primary", d: "KGI Dewey, KGII Plato and KGIII Aristotle — play-based foundations in literacy, numeracy and social skills." },
+  { icon: School, t: "Primary", d: "GI Socrates and GII Hobbes through G7 — the Ugandan curriculum enriched with international modules and project-based learning." },
   { icon: Palette, t: "Creative Arts", d: "Drawing, painting, craft and Creativity Day — learning is fun at Brooklyn." },
   { icon: Trophy, t: "Sports & Games", d: "Our soccer academy, athletics and the annual Media Sports Gala." },
   { icon: Monitor, t: "Digital Learning", d: "Hybrid lessons and 600+ learning videos to support every learner." },
