@@ -2,6 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHero } from "@/components/SiteLayout";
 import girl from "@/assets/g2.jpg.asset.json";
 import hiring from "@/assets/hiring.jpg.asset.json";
+import abdalla from "@/assets/staff/abdalla-tiff.png.asset.json";
+import rose from "@/assets/staff/rose-nabasirye.jpg.asset.json";
+import brenda from "@/assets/staff/brenda-kasirye.jpg.asset.json";
+import ruth from "@/assets/staff/ruth-nyiteera.png.asset.json";
+import hafswa from "@/assets/staff/hafswa-nakandi.jpg.asset.json";
+import gorrety from "@/assets/staff/gorrety-anna-amongin.jpg.asset.json";
+import sarah from "@/assets/staff/sarah-aguti.jpg.asset.json";
+import hellen from "@/assets/staff/hellen-clowi-bainomugisha.jpg.asset.json";
 import { SCHOOL, waLink } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
@@ -19,8 +27,14 @@ export const Route = createFileRoute("/about")({
 });
 
 const team = [
-  ["Abdalla Tiff", "Director"], ["Rose Nabasirye", "Headteacher"], ["Brenda Kasirye", "Class Teacher"], ["Ruth Nyiteera", "Class Teacher"],
-  ["Hafswa Nakandi", "Class Teacher"], ["Gorrety Anna Amongin", "Class Teacher"], ["Sarah Aguti", "Class Teacher"], ["Hellen Clowi Bainomugisha", "Class Teacher"],
+  { name: "Abdalla Tiff", role: "Director", photo: abdalla },
+  { name: "Rose Nabasirye", role: "Headteacher", photo: rose },
+  { name: "Brenda Kasirye", role: "Class Teacher", photo: brenda },
+  { name: "Ruth Nyiteera", role: "Class Teacher", photo: ruth },
+  { name: "Hafswa Nakandi", role: "Class Teacher", photo: hafswa },
+  { name: "Gorrety Anna Amongin", role: "Class Teacher", photo: gorrety },
+  { name: "Sarah Aguti", role: "Class Teacher", photo: sarah },
+  { name: "Hellen Clowi Bainomugisha", role: "Class Teacher", photo: hellen },
 ];
 
 function About() {
@@ -41,13 +55,11 @@ function About() {
           <p className="eyebrow">Meet our experts</p>
           <h2 className="mt-3 text-4xl font-bold text-primary">Leaders & teachers</h2>
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-            {team.map(([n, r]) => (
-              <div key={n} className="rounded-2xl bg-card p-6 text-center">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary font-display text-xl font-bold text-primary-foreground">
-                  {n!.split(" ").map((x) => x[0]).slice(0, 2).join("")}
-                </div>
-                <div className="mt-4 font-bold text-primary">{n}</div>
-                <div className="text-sm text-accent-deep">{r}</div>
+            {team.map(({ name, role, photo }) => (
+              <div key={name} className="min-w-0 rounded-lg bg-card p-4 text-center md:p-6">
+                <img src={photo.url} alt={name} loading="lazy" width={112} height={144} className="mx-auto h-36 w-28 max-w-full rounded-lg object-contain" />
+                <div className="mt-4 break-words font-bold text-primary">{name}</div>
+                <div className="text-sm text-accent-deep">{role}</div>
               </div>
             ))}
           </div>
