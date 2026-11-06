@@ -11,3 +11,4 @@
 
 - School contact details and WhatsApp number live in src/lib/site.ts; all WhatsApp links use waLink() so the number changes in one place.
 - Admin access is granted via the user_roles table (role=admin); new sign-ups get the student role by trigger.
+- Staff cards pair verified names with imported portrait asset pointers; use uncropped images so staff faces stay visible.

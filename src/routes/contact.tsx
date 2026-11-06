@@ -11,6 +11,8 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Get in touch with Brooklyn Academy on Kampala–Mityana Road by phone, email or WhatsApp." },
       { property: "og:title", content: "Contact Brooklyn Academy" },
       { property: "og:description", content: "Call, email or message us directly on WhatsApp." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Contact,

@@ -13,6 +13,8 @@ export const Route = createFileRoute("/portal")({
       { name: "description", content: "Sign in to view term results, marks and grades at Brooklyn Academy." },
       { property: "og:title", content: "Brooklyn Academy Student Portal" },
       { property: "og:description", content: "Access results and marks securely online." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Portal,

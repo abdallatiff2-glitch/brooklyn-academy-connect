@@ -17,6 +17,8 @@ export const Route = createFileRoute("/gallery")({
       { name: "description", content: "Moments from classrooms, celebrations and everyday life at Brooklyn Academy Uganda." },
       { property: "og:title", content: "Brooklyn Academy Photo Gallery" },
       { property: "og:description", content: "Life at Brooklyn Academy in pictures." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Gallery,
