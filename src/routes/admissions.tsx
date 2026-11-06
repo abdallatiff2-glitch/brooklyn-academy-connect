@@ -14,6 +14,8 @@ export const Route = createFileRoute("/admissions")({
       { name: "description", content: "Enrol your child at Brooklyn Academy Uganda. Submit an online application in minutes." },
       { property: "og:title", content: "Apply to Brooklyn Academy" },
       { property: "og:description", content: "Online admissions for pre-primary and primary classes." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Admissions,
