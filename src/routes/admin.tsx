@@ -100,18 +100,18 @@ function AdminLogin() {
   return (
     <div className="mx-auto max-w-md rounded-3xl bg-card p-8 shadow-soft">
       <p className="eyebrow">Staff area</p>
-      <h1 className="mt-2 text-3xl font-bold text-primary">{mode === "in" ? "Admin login" : "Set up admin account"}</h1>
-      <p className="mt-1 text-sm text-muted-foreground">{mode === "in" ? "Sign in with your staff email to manage results and applications." : "First time? Create the admin account using your approved staff email."}</p>
+      <h1 className="mt-2 text-3xl font-bold text-primary">{mode === "in" ? "Admin login" : "Create an account"}</h1>
+      <p className="mt-1 text-sm text-muted-foreground">{mode === "in" ? "Sign in with your staff email to manage results and applications." : "New accounts have student access. Only the main administrator can grant administrator access."}</p>
       <form onSubmit={submit} className="mt-6 space-y-3">
         <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" required placeholder="Staff email" className={field} />
         <input name="password" type="password" required minLength={6} placeholder="Password" className={field} />
         {mode === "setup" && <input name="confirm" type="password" required minLength={6} placeholder="Confirm password" className={field} />}
         {msg && <p className="text-sm font-semibold text-accent-deep">{msg}</p>}
-        <button disabled={busy} className="w-full rounded-full bg-primary py-3 font-bold text-primary-foreground disabled:opacity-60">{busy ? "Please wait…" : mode === "in" ? "Sign in as admin" : "Create admin account"}</button>
+        <button disabled={busy} className="w-full rounded-full bg-primary py-3 font-bold text-primary-foreground disabled:opacity-60">{busy ? "Please wait…" : mode === "in" ? "Sign in as admin" : "Create account"}</button>
       </form>
       {mode === "in" && <button onClick={forgot} className="mt-4 block text-sm font-semibold text-muted-foreground hover:underline">Forgot password?</button>}
       <button onClick={() => { setMode(mode === "in" ? "setup" : "in"); setMsg(null); }} className="mt-2 block text-sm font-semibold text-primary hover:underline">
-        {mode === "in" ? "First time? Set up the admin account" : "Already set up? Sign in"}
+        {mode === "in" ? "First time? Create an account" : "Already set up? Sign in"}
       </button>
       <Link to="/portal" className="mt-4 block text-xs text-muted-foreground hover:underline">Student or parent? Go to the Student Portal</Link>
     </div>
