@@ -60,7 +60,7 @@ export function FinanceAdmin() {
       if (editor.kind === "fee") {
         const parsed = feeSchema.safeParse(values);
         if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Check the fee details."); return; }
-        const data = { ...parsed.data, student_id: String(values.student_id || "") || null };
+        const data = { ...parsed.data, student_id: String(values["student_id"] || "") || null };
         const result = editor.fee ? await supabase.from("fee_accounts").update(data).eq("id", editor.fee.id) : await supabase.from("fee_accounts").insert(data);
         if (result.error) throw result.error;
       } else if (editor.kind === "payment") {
