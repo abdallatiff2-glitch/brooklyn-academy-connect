@@ -4,15 +4,18 @@ import { z } from "zod";
 import { SiteLayout } from "@/components/SiteLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { FinanceAdmin } from "@/components/admin/FinanceAdmin";
+import { Button } from "@/components/ui/button";
+import { canChangeAdministrator } from "@/lib/finance";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
       { title: "Staff Admin — Brooklyn Academy" },
-      { name: "description", content: "Staff area for managing results and applications." },
+      { name: "description", content: "Brooklyn Academy administration: results, applications, school fees, payments and expenses." },
       { name: "robots", content: "noindex" },
       { property: "og:title", content: "Brooklyn Academy Staff Admin" },
-      { property: "og:description", content: "Manage results and applications." },
+      { property: "og:description", content: "Manage results, applications, fee balances and school expenses." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -38,7 +41,7 @@ const resultSchema = z.object({
 
 function Admin() {
   const { user, isAdmin, isStaff, loading } = useAuth();
-  const [tab, setTab] = useState<"results" | "apps" | "accounts">("results");
+  const [tab, setTab] = useState<"results" | "apps" | "accounts" | "finance">("results");
   if (loading) return <SiteLayout><p className="container-x py-16">Loading…</p></SiteLayout>;
   if (!user) return <SiteLayout><section className="container-x py-16"><AdminLogin /></section></SiteLayout>;
   if (!isStaff) return (
@@ -52,11 +55,11 @@ function Admin() {
           <button onClick={() => supabase.auth.signOut()} className="rounded-full border px-4 py-2 text-sm font-semibold">Sign out</button>
         </div>
         <div className="mt-6 flex flex-wrap gap-2">
-          {(isAdmin ? (["results", "apps", "accounts"] as const) : (["results"] as const)).map((t) => (
-            <button key={t} onClick={() => setTab(t)} className={`rounded-full px-4 py-2 text-sm font-bold ${tab === t ? "bg-primary text-primary-foreground" : "bg-secondary"}`}>{t === "results" ? "Enter results" : t === "apps" ? "Applications" : "All accounts"}</button>
+          {(isAdmin ? (["results", "apps", "accounts", "finance"] as const) : (["results"] as const)).map((t) => (
+            <Button key={t} onClick={() => setTab(t)} variant={tab === t ? "default" : "secondary"}>{t === "results" ? "Enter results" : t === "apps" ? "Applications" : t === "finance" ? "Fees & expenses" : "All accounts"}</Button>
           ))}
         </div>
-        {tab === "results" || !isAdmin ? <ResultsAdmin /> : tab === "apps" ? <AppsAdmin /> : <AccountsAdmin selfId={user.id} />}
+        {tab === "results" || !isAdmin ? <ResultsAdmin /> : tab === "apps" ? <AppsAdmin /> : tab === "finance" ? <FinanceAdmin /> : <AccountsAdmin selfId={user.id} />}
       </section>
     </SiteLayout>
   );
@@ -155,12 +158,18 @@ function AccountsAdmin({ selfId }: { selfId: string }) {
   const [open, setOpen] = useState<string | null>(null);
   const [results, setResults] = useState<Res[]>([]);
   const [msg, setMsg] = useState<string | null>(null);
+  const [isMain, setIsMain] = useState(false);
+  const [mainIds, setMainIds] = useState<string[]>([]);
+  const [changing, setChanging] = useState(false);
 
   async function load() {
-    const [{ data: p }, { data: r }] = await Promise.all([
+    const [{ data: p }, { data: r }, { data: m }] = await Promise.all([
       supabase.from("profiles").select("id, full_name, email, student_class, created_at").order("created_at", { ascending: false }),
       supabase.from("user_roles").select("user_id, role"),
+      supabase.from("main_administrators").select("user_id"),
     ]);
+    setMainIds((m ?? []).map(a => a.user_id));
+    setIsMain((m ?? []).some(a => a.user_id === selfId));
     const rank = ["admin", "staff", "student"];
     setAccounts((p ?? []).map((a) => {
       const mine = (r ?? []).filter((x) => x.user_id === a.id).map((x) => x.role as string);
@@ -171,11 +180,14 @@ function AccountsAdmin({ selfId }: { selfId: string }) {
 
   async function setRole(id: string, role: string) {
     setMsg(null);
-    const del = await supabase.from("user_roles").delete().eq("user_id", id).in("role", ["admin", "staff", "student"]);
-    if (del.error) return setMsg(del.error.message);
-    const ins = await supabase.from("user_roles").insert({ user_id: id, role: role as "admin" | "staff" | "student" });
-    setMsg(ins.error ? ins.error.message : "Role updated.");
-    load();
+    const account = accounts.find(a => a.id === id);
+    if (!account || !canChangeAdministrator(isMain, account.role, role)) return setMsg("Only the main administrator can change administrators.");
+    if (role !== "admin" && role !== "staff" && role !== "student") return;
+    setChanging(true);
+    const result = await supabase.rpc("set_account_role", { target_user: id, new_role: role });
+    setMsg(result.error ? result.error.message : "Role updated.");
+    await load();
+    setChanging(false);
   }
 
   async function toggle(id: string) {
@@ -200,9 +212,10 @@ function AccountsAdmin({ selfId }: { selfId: string }) {
                   <td className="p-3">{a.email}</td>
                   <td className="p-3">{a.student_class ?? ""}</td>
                   <td className="p-3">
-                    <select value={a.role} disabled={a.id === selfId} onChange={(e) => setRole(a.id, e.target.value)} className="rounded-lg border border-input bg-card px-2 py-1">
-                      <option value="student">Student</option><option value="staff">Staff</option><option value="admin">Administrator</option>
+                    <select aria-label={`Role for ${a.full_name || a.email}`} value={a.role} disabled={changing || a.id === selfId || mainIds.includes(a.id) || (!isMain && a.role === "admin")} onChange={(e) => setRole(a.id, e.target.value)} className="rounded-lg border border-input bg-card px-2 py-1">
+                      <option value="student">Student</option><option value="staff">Staff</option>{(isMain || a.role === "admin") && <option value="admin">Administrator</option>}
                     </select>
+                    {mainIds.includes(a.id) && <span className="mt-1 block text-xs text-muted-foreground">Main administrator</span>}
                   </td>
                   <td className="p-3"><button onClick={() => toggle(a.id)} className="font-bold text-primary hover:underline">{open === a.id ? "Hide" : "View results"}</button></td>
                 </tr>
