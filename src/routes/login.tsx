@@ -63,7 +63,7 @@ function Login() {
           <button onClick={forgot} className="mt-4 block text-sm font-semibold text-muted-foreground hover:underline">Forgot password?</button>
           <div className="mt-4 flex flex-col gap-1 text-sm">
             <Link to="/portal" className="font-semibold text-primary hover:underline">New student or parent? Create an account</Link>
-            <Link to="/admin" className="font-semibold text-primary hover:underline">First-time admin? Set up the admin account</Link>
+            <Link to="/admin" className="font-semibold text-primary hover:underline">Staff & administrator login</Link>
           </div>
         </div>
       </section>

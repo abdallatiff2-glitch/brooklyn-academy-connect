@@ -56,6 +56,106 @@ export type Database = {
         }
         Relationships: []
       }
+      fee_accounts: {
+        Row: {
+          amount_due: number
+          created_at: string
+          id: string
+          notes: string
+          student_class: string
+          student_id: string | null
+          student_name: string
+          term: string
+          year: number
+        }
+        Insert: {
+          amount_due: number
+          created_at?: string
+          id?: string
+          notes?: string
+          student_class: string
+          student_id?: string | null
+          student_name: string
+          term: string
+          year: number
+        }
+        Update: {
+          amount_due?: number
+          created_at?: string
+          id?: string
+          notes?: string
+          student_class?: string
+          student_id?: string | null
+          student_name?: string
+          term?: string
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fee_accounts_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fee_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          fee_account_id: string
+          id: string
+          method: string
+          notes: string
+          paid_on: string
+          reference: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          fee_account_id: string
+          id?: string
+          method?: string
+          notes?: string
+          paid_on?: string
+          reference?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          fee_account_id?: string
+          id?: string
+          method?: string
+          notes?: string
+          paid_on?: string
+          reference?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fee_payments_fee_account_id_fkey"
+            columns: ["fee_account_id"]
+            isOneToOne: false
+            referencedRelation: "fee_accounts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      main_administrators: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -124,6 +224,42 @@ export type Database = {
           },
         ]
       }
+      school_expenses: {
+        Row: {
+          amount: number
+          category: string
+          created_at: string
+          description: string
+          id: string
+          notes: string
+          payee: string
+          reference: string
+          spent_on: string
+        }
+        Insert: {
+          amount: number
+          category: string
+          created_at?: string
+          description: string
+          id?: string
+          notes?: string
+          payee?: string
+          reference?: string
+          spent_on?: string
+        }
+        Update: {
+          amount?: number
+          category?: string
+          created_at?: string
+          description?: string
+          id?: string
+          notes?: string
+          payee?: string
+          reference?: string
+          spent_on?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -153,6 +289,14 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      is_main_admin: { Args: never; Returns: boolean }
+      set_account_role: {
+        Args: {
+          new_role: Database["public"]["Enums"]["app_role"]
+          target_user: string
+        }
+        Returns: undefined
       }
     }
     Enums: {

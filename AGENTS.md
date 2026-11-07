@@ -12,3 +12,5 @@
 - School contact details and WhatsApp number live in src/lib/site.ts; all WhatsApp links use waLink() so the number changes in one place.
 - Admin access is granted via the user_roles table (role=admin); new sign-ups get the student role by trigger.
 - Staff cards pair verified names with imported portrait asset pointers; use uncropped images so staff faces stay visible.
+- Finance uses separate fee accounts, payment ledgers, and expense records with admin-only RLS; balances are derived from payments so totals stay consistent.
+- Main administrator membership is protected separately; role changes use an atomic database function and trigger enforcement, and signup never grants administrator access.
