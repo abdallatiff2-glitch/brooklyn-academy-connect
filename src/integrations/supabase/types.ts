@@ -260,6 +260,62 @@ export type Database = {
         }
         Relationships: []
       }
+      students: {
+        Row: {
+          application_id: string | null
+          created_at: string
+          date_of_birth: string | null
+          emergency_contact: string
+          full_name: string
+          health_notes: string
+          id: string
+          notes: string
+          parent_email: string
+          parent_name: string
+          parent_phone: string
+          residence: string
+          student_class: string
+        }
+        Insert: {
+          application_id?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          emergency_contact?: string
+          full_name: string
+          health_notes?: string
+          id?: string
+          notes?: string
+          parent_email?: string
+          parent_name?: string
+          parent_phone?: string
+          residence?: string
+          student_class: string
+        }
+        Update: {
+          application_id?: string | null
+          created_at?: string
+          date_of_birth?: string | null
+          emergency_contact?: string
+          full_name?: string
+          health_notes?: string
+          id?: string
+          notes?: string
+          parent_email?: string
+          parent_name?: string
+          parent_phone?: string
+          residence?: string
+          student_class?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "students_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "applications"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           id: string
