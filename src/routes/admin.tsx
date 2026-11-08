@@ -242,20 +242,21 @@ function AccountsAdmin({ selfId }: { selfId: string }) {
   );
 }
 
-function AppsAdmin() {
-  const [apps, setApps] = useState<{ id: string; child_name: string; class_applying: string; parent_name: string; phone: string; email: string | null; created_at: string; status: string }[]>([]);
+function AppsAdmin({ onAdmit }: { onAdmit: (prefill: StudentPrefill) => void }) {
+  const [apps, setApps] = useState<{ id: string; child_name: string; class_applying: string; parent_name: string; phone: string; email: string | null; date_of_birth: string | null; notes: string | null; created_at: string; status: string }[]>([]);
   useEffect(() => { supabase.from("applications").select("*").order("created_at", { ascending: false }).then(({ data }) => setApps(data ?? [])); }, []);
   return (
     <div className="mt-6 overflow-x-auto rounded-2xl bg-card shadow-soft">
       <table className="w-full text-left text-sm">
-        <thead className="bg-primary text-primary-foreground"><tr><th className="p-3">Child</th><th className="p-3">Class</th><th className="p-3">Parent</th><th className="p-3">Phone</th><th className="p-3">Date</th></tr></thead>
+        <thead className="bg-primary text-primary-foreground"><tr><th className="p-3">Child</th><th className="p-3">Class</th><th className="p-3">Parent</th><th className="p-3">Phone</th><th className="p-3">Date</th><th className="p-3"></th></tr></thead>
         <tbody>
-          {apps.length === 0 && <tr><td colSpan={5} className="p-6 text-center text-muted-foreground">No applications yet.</td></tr>}
+          {apps.length === 0 && <tr><td colSpan={6} className="p-6 text-center text-muted-foreground">No applications yet.</td></tr>}
           {apps.map((a) => (
             <tr key={a.id} className="border-t">
               <td className="p-3 font-semibold">{a.child_name}</td><td className="p-3">{a.class_applying}</td><td className="p-3">{a.parent_name}</td>
               <td className="p-3"><a className="text-whatsapp font-bold" href={`https://wa.me/${a.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">{a.phone}</a></td>
               <td className="p-3 text-muted-foreground">{new Date(a.created_at).toLocaleDateString()}</td>
+              <td className="p-3">{a.status === "admitted" ? <span className="text-xs font-semibold text-muted-foreground">Admitted</span> : <button onClick={() => onAdmit({ full_name: a.child_name, student_class: a.class_applying, parent_name: a.parent_name, parent_phone: a.phone, parent_email: a.email ?? "", date_of_birth: a.date_of_birth ?? "", notes: a.notes ?? "", application_id: a.id })} className="font-bold text-primary hover:underline">Admit</button>}</td>
             </tr>
           ))}
         </tbody>
