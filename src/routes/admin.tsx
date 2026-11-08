@@ -5,6 +5,7 @@ import { SiteLayout } from "@/components/SiteLayout";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { FinanceAdmin } from "@/components/admin/FinanceAdmin";
+import { StudentsAdmin, type StudentPrefill } from "@/components/admin/StudentsAdmin";
 import { Button } from "@/components/ui/button";
 import { canChangeAdministrator } from "@/lib/finance";
 
@@ -41,7 +42,13 @@ const resultSchema = z.object({
 
 function Admin() {
   const { user, isAdmin, isStaff, loading } = useAuth();
-  const [tab, setTab] = useState<"results" | "apps" | "accounts" | "finance">("results");
+  const [tab, setTab] = useState<"results" | "apps" | "accounts" | "finance" | "students">("results");
+  const [studentPrefill, setStudentPrefill] = useState<StudentPrefill | null>(null);
+
+  function admitApplicant(prefill: StudentPrefill) {
+    setStudentPrefill(prefill);
+    setTab("students");
+  }
   if (loading) return <SiteLayout><p className="container-x py-16">Loading…</p></SiteLayout>;
   if (!user) return <SiteLayout><section className="container-x py-16"><AdminLogin /></section></SiteLayout>;
   if (!isStaff) return (
