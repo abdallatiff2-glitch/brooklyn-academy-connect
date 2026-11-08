@@ -43,6 +43,13 @@
       "when": 1794031473730,
       "tag": "0005_school_finance_and_main_admin",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794133434292,
+      "tag": "0006_create_students",
+      "breakpoints": true
     }
   ]
 }
