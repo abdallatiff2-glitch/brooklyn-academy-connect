@@ -62,11 +62,11 @@ function Admin() {
           <button onClick={() => supabase.auth.signOut()} className="rounded-full border px-4 py-2 text-sm font-semibold">Sign out</button>
         </div>
         <div className="mt-6 flex flex-wrap gap-2">
-          {(isAdmin ? (["results", "apps", "accounts", "finance"] as const) : (["results"] as const)).map((t) => (
-            <Button key={t} onClick={() => setTab(t)} variant={tab === t ? "default" : "secondary"}>{t === "results" ? "Enter results" : t === "apps" ? "Applications" : t === "finance" ? "Fees & expenses" : "All accounts"}</Button>
+          {(isAdmin ? (["results", "apps", "students", "accounts", "finance"] as const) : (["results"] as const)).map((t) => (
+            <Button key={t} onClick={() => setTab(t)} variant={tab === t ? "default" : "secondary"}>{t === "results" ? "Enter results" : t === "apps" ? "Applications" : t === "students" ? "Students" : t === "finance" ? "Fees & expenses" : "All accounts"}</Button>
           ))}
         </div>
-        {tab === "results" || !isAdmin ? <ResultsAdmin /> : tab === "apps" ? <AppsAdmin /> : tab === "finance" ? <FinanceAdmin /> : <AccountsAdmin selfId={user.id} />}
+        {tab === "results" || !isAdmin ? <ResultsAdmin /> : tab === "apps" ? <AppsAdmin onAdmit={admitApplicant} /> : tab === "students" ? <StudentsAdmin prefill={studentPrefill} onPrefillUsed={() => setStudentPrefill(null)} /> : tab === "finance" ? <FinanceAdmin /> : <AccountsAdmin selfId={user.id} />}
       </section>
     </SiteLayout>
   );
