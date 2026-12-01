@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Heart, Globe2, Palette, Calendar, Quote, MessageCircle } from "lucide-react";
 import { SiteLayout } from "@/components/SiteLayout";
-import heroA from "@/assets/g3.jpg.asset.json";
+import heroA from "@/assets/pupils-blazers.webp.asset.json";
 import artsA from "@/assets/g6.jpg.asset.json";
 const hero = heroA.url;
 const arts = artsA.url;
@@ -37,8 +37,8 @@ const events = [
 function Home() {
   return (
     <SiteLayout>
-      <section className="relative bg-secondary">
-        <img src={hero} alt="Brooklyn Academy pupils in uniform" className="h-[78vh] max-h-[820px] min-h-[440px] w-full object-cover object-[50%_12%]" />
+      <section className="relative bg-card">
+        <img src={hero} alt="Brooklyn Academy pupils in blazers" className="w-full object-contain sm:h-[78vh] sm:max-h-[820px] sm:min-h-[440px] sm:object-cover sm:object-[50%_12%]" />
       </section>
 
       <section className="bg-primary py-12 text-primary-foreground md:py-14">
