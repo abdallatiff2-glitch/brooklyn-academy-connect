@@ -137,7 +137,7 @@ function Results({ userId, isAdmin }: { userId: string; isAdmin: boolean }) {
           </div>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
             {[["Subjects", shown.length], ["Total marks", total], ["Average", avg]].map(([l, v]) => (
-              <div key={l as string} className="rounded-2xl bg-card p-5 shadow-soft"><div className="text-sm text-muted-foreground">{l}</div><div className="font-display text-3xl font-bold text-primary">{v}</div></div>
+              <div key={l as string} className="rounded-2xl bg-card p-5 shadow-soft"><div className="text-sm text-muted-foreground">{l}</div><div className="font-heading text-3xl font-bold text-primary">{v}</div></div>
             ))}
           </div>
           <div className="mt-6 overflow-x-auto rounded-2xl bg-card shadow-soft">

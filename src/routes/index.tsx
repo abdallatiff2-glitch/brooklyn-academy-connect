@@ -44,7 +44,7 @@ function Home() {
       <section className="bg-primary py-12 text-primary-foreground md:py-14">
         <div className="container-x">
           <p className="eyebrow text-gold">When your dreams meet a chance</p>
-          <h1 className="mt-4 max-w-3xl text-5xl font-bold leading-[1.05] md:text-7xl">Strive and <em className="text-gold">Shine</em>.</h1>
+          <h1 className="mt-4 font-display max-w-3xl text-5xl font-bold leading-[1.05] md:text-7xl">Strive and <em className="text-gold">Shine</em>.</h1>
           <p className="mt-6 max-w-xl text-lg text-primary-foreground/85">We don't just prepare learners for the next grade — we prepare them for the next stage of their lives.</p>
           <div className="mt-8 flex flex-col items-start gap-3 pb-2 sm:flex-row sm:items-center">
             <Link to="/admissions" className="rounded-full bg-accent px-6 py-3 font-bold text-accent-foreground shadow-soft hover:opacity-90">Apply online</Link>
@@ -72,7 +72,7 @@ function Home() {
           <div className="mt-8 grid grid-cols-3 gap-4 text-center">
             {[["649", "Lessons & videos"], ["10", "Expert teachers"], ["310", "Classes complete"]].map(([n, l]) => (
               <div key={l} className="rounded-2xl bg-secondary p-4">
-                <div className="font-display text-3xl font-bold text-primary">{n}</div>
+                <div className="font-heading text-3xl font-bold text-primary">{n}</div>
                 <div className="mt-1 text-xs text-muted-foreground">{l}</div>
               </div>
             ))}
@@ -90,7 +90,7 @@ function Home() {
               {events.map((e) => (
                 <div key={e.title} className="flex items-center gap-5 rounded-2xl bg-primary-foreground/10 p-5">
                   <div className="rounded-xl bg-gold px-4 py-2 text-center text-gold-foreground">
-                    <div className="font-display text-2xl font-bold">{e.day}</div>
+                    <div className="font-heading text-2xl font-bold">{e.day}</div>
                     <div className="text-xs font-bold uppercase">{e.month}</div>
                   </div>
                   <div>
@@ -107,7 +107,7 @@ function Home() {
             {[["The confidence among the learners at Brooklyn is top notch. I wish all schools around could come close.", "Mulindwa James"], ["Brooklyn Academy has been helpful in shaping my daughter's academic journey. I am so proud of this school.", "Mugisa Flora"]].map(([q, n]) => (
               <blockquote key={n} className="mt-6 rounded-2xl bg-primary-foreground/10 p-6">
                 <Quote className="h-5 w-5 text-gold" />
-                <p className="mt-2 font-display text-lg italic">{q}</p>
+                <p className="mt-2 font-heading text-lg">{q}</p>
                 <footer className="mt-3 text-sm opacity-75">— {n}, Parent</footer>
               </blockquote>
             ))}

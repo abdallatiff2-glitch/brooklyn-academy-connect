@@ -64,10 +64,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               <span className="font-display text-xl font-bold">Brooklyn Academy</span>
             </div>
             <p className="mt-4 text-sm opacity-80">A hybrid elementary school blending the local curriculum with international teaching modules — nurturing disciplined, academically sound global citizens.</p>
-            <p className="mt-3 font-display italic text-gold">“{SCHOOL.motto}”</p>
+            <p className="mt-3 font-heading text-gold">“{SCHOOL.motto}”</p>
           </div>
           <div>
-            <h4 className="font-display text-lg">Explore</h4>
+            <h4 className="text-lg">Explore</h4>
             <ul className="mt-4 space-y-2 text-sm opacity-90">
               {NAV.map((n) => <li key={n.to}><Link to={n.to} className="hover:text-gold">{n.label}</Link></li>)}
               <li><Link to="/portal" className="hover:text-gold">Student Portal</Link></li>
@@ -75,7 +75,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </ul>
           </div>
           <div>
-            <h4 className="font-display text-lg">Visit us</h4>
+            <h4 className="text-lg">Visit us</h4>
             <ul className="mt-4 space-y-3 text-sm opacity-90">
               <li className="flex gap-2"><MapPin className="h-4 w-4 shrink-0" /> {SCHOOL.address}</li>
               <li className="flex gap-2"><Phone className="h-4 w-4 shrink-0" /> {SCHOOL.phone}</li>
