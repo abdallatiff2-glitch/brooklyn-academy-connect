@@ -157,7 +157,7 @@ function ResultsAdmin() {
   );
 }
 
-type Account = { id: string; full_name: string; email: string | null; student_class: string | null; created_at: string; role: string };
+type Account = { id: string; full_name: string; email: string | null; username: string | null; student_class: string | null; created_at: string; role: string };
 type Res = { id: string; year: number; term: string; subject: string; marks: number; grade: string | null };
 
 function AccountsAdmin({ selfId }: { selfId: string }) {
@@ -171,7 +171,7 @@ function AccountsAdmin({ selfId }: { selfId: string }) {
 
   async function load() {
     const [{ data: p }, { data: r }, { data: m }] = await Promise.all([
-      supabase.from("profiles").select("id, full_name, email, student_class, created_at").order("created_at", { ascending: false }),
+      supabase.from("profiles").select("id, full_name, email, username, student_class, created_at").order("created_at", { ascending: false }),
       supabase.from("user_roles").select("user_id, role"),
       supabase.from("main_administrators").select("user_id"),
     ]);
@@ -209,14 +209,14 @@ function AccountsAdmin({ selfId }: { selfId: string }) {
       {msg && <p className="text-sm font-semibold text-accent-deep">{msg}</p>}
       <div className="overflow-x-auto rounded-2xl bg-card shadow-soft">
         <table className="w-full text-left text-sm">
-          <thead className="bg-primary text-primary-foreground"><tr><th className="p-3">Name</th><th className="p-3">Email</th><th className="p-3">Class</th><th className="p-3">Role</th><th className="p-3"></th></tr></thead>
+          <thead className="bg-primary text-primary-foreground"><tr><th className="p-3">Name</th><th className="p-3">Login</th><th className="p-3">Class</th><th className="p-3">Role</th><th className="p-3"></th></tr></thead>
           <tbody>
             {accounts.length === 0 && <tr><td colSpan={5} className="p-6 text-center text-muted-foreground">No accounts yet.</td></tr>}
             {accounts.map((a) => (
               <Fragment key={a.id}>
                 <tr key={a.id} className="border-t">
                   <td className="p-3 font-semibold">{a.full_name || "—"}</td>
-                  <td className="p-3">{a.email}</td>
+                  <td className="p-3">{a.username ?? a.email ?? "—"}</td>
                   <td className="p-3">{a.student_class ?? ""}</td>
                   <td className="p-3">
                     <select aria-label={`Role for ${a.full_name || a.email}`} value={a.role} disabled={changing || a.id === selfId || mainIds.includes(a.id) || (!isMain && a.role === "admin")} onChange={(e) => setRole(a.id, e.target.value)} className="rounded-lg border border-input bg-card px-2 py-1">

@@ -28,6 +28,7 @@ export type Database = {
           previous_school: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           child_name: string
           class_applying: string
@@ -68,6 +69,7 @@ export type Database = {
           term: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           amount_due: number
           created_at?: string
@@ -111,6 +113,7 @@ export type Database = {
           paid_on: string
           reference: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -146,6 +149,7 @@ export type Database = {
           created_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           user_id: string
@@ -163,13 +167,16 @@ export type Database = {
           full_name: string
           id: string
           student_class: string | null
+          username: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
           full_name?: string
           id: string
           student_class?: string | null
+          username?: string | null
         }
         Update: {
           created_at?: string
@@ -177,6 +184,7 @@ export type Database = {
           full_name?: string
           id?: string
           student_class?: string | null
+          username?: string | null
         }
         Relationships: []
       }
@@ -192,6 +200,7 @@ export type Database = {
           term: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           grade?: string | null
@@ -236,6 +245,7 @@ export type Database = {
           reference: string
           spent_on: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category: string
@@ -273,9 +283,11 @@ export type Database = {
           parent_email: string
           parent_name: string
           parent_phone: string
+          profile_id: string | null
           residence: string
           student_class: string
         }
+        ComputedFields: never
         Insert: {
           application_id?: string | null
           created_at?: string
@@ -288,6 +300,7 @@ export type Database = {
           parent_email?: string
           parent_name?: string
           parent_phone?: string
+          profile_id?: string | null
           residence?: string
           student_class: string
         }
@@ -303,6 +316,7 @@ export type Database = {
           parent_email?: string
           parent_name?: string
           parent_phone?: string
+          profile_id?: string | null
           residence?: string
           student_class?: string
         }
@@ -314,6 +328,13 @@ export type Database = {
             referencedRelation: "applications"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "students_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
         ]
       }
       user_roles: {
@@ -322,6 +343,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -346,7 +368,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      is_main_admin: { Args: never; Returns: boolean }
+      is_main_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       set_account_role: {
         Args: {
           new_role: Database["public"]["Enums"]["app_role"]
