@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { z } from "zod";
+import { useRef, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { SiteLayout, PageHero } from "@/components/SiteLayout";
-import { supabase } from "@/integrations/supabase/client";
+import { admissionSchema as schema } from "@/lib/admissions";
+import { submitAdmission } from "@/lib/admissions.functions";
 import { CLASSES } from "@/lib/classes";
 import { waLink } from "@/lib/site";
 
@@ -21,41 +22,34 @@ export const Route = createFileRoute("/admissions")({
   component: Admissions,
 });
 
-const schema = z.object({
-  child_name: z.string().trim().min(2, "Enter the child's name").max(120),
-  date_of_birth: z.string().optional(),
-  class_applying: z.string().min(1, "Choose a class"),
-  parent_name: z.string().trim().min(2, "Enter parent/guardian name").max(120),
-  phone: z.string().trim().min(7, "Enter a valid phone").max(20),
-  email: z.string().trim().email("Invalid email").max(255).or(z.literal("")),
-  previous_school: z.string().trim().max(160),
-  notes: z.string().trim().max(1000),
-});
-
 const field = "w-full rounded-xl border border-input bg-card px-4 py-3 outline-none focus:ring-2 focus:ring-ring";
 
 function Admissions() {
   const [done, setDone] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const inFlight = useRef(false);
+  const send = useServerFn(submitAdmission);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErr(null);
     const parsed = schema.safeParse(Object.fromEntries(new FormData(e.currentTarget)));
     if (!parsed.success) return setErr(parsed.error.issues[0]?.message ?? "Invalid input");
+    if (inFlight.current) return;
+    inFlight.current = true;
     setBusy(true);
     const d = parsed.data;
-    const { error } = await supabase.from("applications").insert({
-      ...d,
-      date_of_birth: d.date_of_birth || null,
-      email: d.email || null,
-      previous_school: d.previous_school || null,
-      notes: d.notes || null,
-    });
-    setBusy(false);
-    if (error) return setErr("Could not submit. Please try again or WhatsApp us.");
-    setDone(d.child_name);
+    try {
+      const res = await send({ data: d });
+      if (!res.ok) return setErr(res.error ?? "Could not submit. Please try again or WhatsApp us.");
+      setDone(d.child_name);
+    } catch {
+      setErr("Could not submit. Please try again or WhatsApp us.");
+    } finally {
+      inFlight.current = false;
+      setBusy(false);
+    }
   }
 
   return (
