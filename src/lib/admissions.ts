@@ -11,3 +11,28 @@ export const admissionSchema = z.object({
   notes: z.string().trim().max(1000),
 });
 export type Admission = z.infer<typeof admissionSchema>;
+
+// Keep the original keys for existing sheet columns while supplying the
+// camelCase names expected by the school's Apps Script.
+export function admissionPayload(data: Admission, submittedAt: string) {
+  return {
+    ...data,
+    childName: data.child_name,
+    dateOfBirth: data.date_of_birth,
+    classApplying: data.class_applying,
+    guardianName: data.parent_name,
+    phone: data.phone,
+    email: data.email,
+    previousSchool: data.previous_school,
+    medicalDietaryNeeds: data.notes,
+    submitted_at: submittedAt,
+  };
+}
+
+export function isAdmissionSaved(response: unknown): boolean {
+  if (!response || typeof response !== "object" || Array.isArray(response)) return false;
+  const result = response as Record<string, unknown>;
+  const status = typeof result["status"] === "string" ? result["status"].toLowerCase() : "";
+  if (result["success"] === false || result["ok"] === false || /error|fail/.test(status) || result["error"]) return false;
+  return result["success"] === true || result["ok"] === true || status === "success";
+}

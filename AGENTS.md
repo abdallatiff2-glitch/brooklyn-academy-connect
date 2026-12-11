@@ -14,3 +14,4 @@
 - Staff cards pair verified names with imported portrait asset pointers; use uncropped images so staff faces stay visible.
 - Finance uses separate fee accounts, payment ledgers, and expense records with admin-only RLS; balances are derived from payments so totals stay consistent.
 - Main administrator membership is protected separately; role changes use an atomic database function and trigger enforcement, and signup never grants administrator access.
+- Admissions are posted to Apps Script only through the server function; map form keys to its camelCase contract and require an explicit saved response to avoid false success notifications.

@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { admissionSchema } from "@/lib/admissions";
+import { admissionPayload, admissionSchema, isAdmissionSaved } from "@/lib/admissions";
 
 const APPS_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbwwM2pRQ81cJFXCW99umNofia4J3pzqOgRHZgOikJnK3SWVhZO3FIrKivepGpDYS_kV/exec";
@@ -11,7 +11,7 @@ export const submitAdmission = createServerFn({ method: "POST" })
       const res = await fetch(APPS_SCRIPT_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, submitted_at: new Date().toISOString() }),
+        body: JSON.stringify(admissionPayload(data, new Date().toISOString())),
         redirect: "follow",
       });
       const text = await res.text();
@@ -19,12 +19,10 @@ export const submitAdmission = createServerFn({ method: "POST" })
         console.error(`Apps Script responded ${res.status}`);
         return { ok: false, error: "Could not submit. Please try again or WhatsApp us." };
       }
-      // Accept JSON like {"status":"success"} / {"success":true}; reject explicit errors.
+      // Only show success after the script explicitly confirms the save.
       try {
-        const json = JSON.parse(text) as Record<string, unknown>;
-        const failed = json["success"] === false || json["ok"] === false ||
-          (typeof json["status"] === "string" && /error|fail/i.test(json["status"])) || "error" in json;
-        if (failed) {
+        const json: unknown = JSON.parse(text);
+        if (!isAdmissionSaved(json)) {
           console.error("Apps Script reported a failure");
           return { ok: false, error: "Could not submit. Please try again or WhatsApp us." };
         }
