@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, MessageCircle } from "lucide-react";
 import { SiteLayout, PageHero } from "@/components/SiteLayout";
@@ -24,18 +24,42 @@ export const Route = createFileRoute("/admissions")({
 
 const field = "w-full rounded-xl border border-input bg-card px-4 py-3 outline-none focus:ring-2 focus:ring-ring";
 
+function AdmissionField({ name, error, wide, children }: { name: string; error: string | undefined; wide?: boolean; children: ReactNode }) {
+  return (
+    <div className={wide ? "min-w-0 sm:col-span-2" : "min-w-0"}>
+      {children}
+      {error && <p id={`${name}-error`} role="alert" className="mt-1 text-sm font-semibold text-destructive">{error}</p>}
+    </div>
+  );
+}
+
 function Admissions() {
   const [done, setDone] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const inFlight = useRef(false);
   const send = useServerFn(submitAdmission);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErr(null);
+    setFieldErrors({});
     const parsed = schema.safeParse(Object.fromEntries(new FormData(e.currentTarget)));
-    if (!parsed.success) return setErr(parsed.error.issues[0]?.message ?? "Invalid input");
+    if (!parsed.success) {
+      const errors: Record<string, string> = {};
+      for (const issue of parsed.error.issues) {
+        const name = issue.path[0];
+        if (typeof name === "string" && !errors[name]) errors[name] = issue.message;
+      }
+      setFieldErrors(errors);
+      const first = parsed.error.issues[0]?.path[0];
+      if (typeof first === "string") {
+        const control = e.currentTarget.elements.namedItem(first);
+        if (control instanceof HTMLElement) control.focus();
+      }
+      return;
+    }
     if (inFlight.current) return;
     inFlight.current = true;
     setBusy(true);
@@ -64,20 +88,37 @@ function Admissions() {
             <a href={waLink(`Hello, I just submitted an online application for ${done}.`)} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-whatsapp px-6 py-3 font-bold text-whatsapp-foreground"><MessageCircle className="h-4 w-4" /> Follow up on WhatsApp</a>
           </div>
         ) : (
-          <form onSubmit={submit} className="grid gap-4 rounded-3xl bg-card p-6 shadow-soft sm:grid-cols-2 md:p-10">
+          <form onSubmit={submit} noValidate className="grid gap-4 rounded-3xl bg-card p-6 shadow-soft sm:grid-cols-2 md:p-10">
             <h2 className="text-2xl font-bold text-primary sm:col-span-2">Learner details</h2>
-            <input name="child_name" placeholder="Child's full name *" className={field} />
-            <input name="date_of_birth" type="date" className={field} aria-label="Date of birth" />
-            <select name="class_applying" defaultValue="" className={field}>
-              <option value="" disabled>Class applying for *</option>
+            <AdmissionField name="child_name" error={fieldErrors["child_name"]}>
+              <input name="child_name" placeholder="Child's full name *" className={field} required aria-invalid={!!fieldErrors["child_name"]} aria-describedby={fieldErrors["child_name"] ? "child_name-error" : undefined} />
+            </AdmissionField>
+            <AdmissionField name="date_of_birth" error={fieldErrors["date_of_birth"]}>
+              <label htmlFor="admission-dob" className="mb-1 block text-sm text-muted-foreground">Date of birth *</label>
+              <input id="admission-dob" name="date_of_birth" type="date" className={field} required aria-invalid={!!fieldErrors["date_of_birth"]} aria-describedby={fieldErrors["date_of_birth"] ? "date_of_birth-error" : undefined} />
+            </AdmissionField>
+            <AdmissionField name="class_applying" error={fieldErrors["class_applying"]}>
+            <select name="class_applying" defaultValue="" className={field} required aria-label="Class applying for" aria-invalid={!!fieldErrors["class_applying"]} aria-describedby={fieldErrors["class_applying"] ? "class_applying-error" : undefined}>
+              <option value="">Class applying for *</option>
               {CLASSES.map((c) => <option key={c}>{c}</option>)}
             </select>
-            <input name="previous_school" placeholder="Previous school" className={field} />
+            </AdmissionField>
+            <AdmissionField name="previous_school" error={fieldErrors["previous_school"]}>
+              <input name="previous_school" placeholder="Previous school" className={field} aria-invalid={!!fieldErrors["previous_school"]} aria-describedby={fieldErrors["previous_school"] ? "previous_school-error" : undefined} />
+            </AdmissionField>
             <h2 className="mt-4 text-2xl font-bold text-primary sm:col-span-2">Parent / guardian</h2>
-            <input name="parent_name" placeholder="Full name *" className={field} />
-            <input name="phone" placeholder="Phone number *" className={field} />
-            <input name="email" type="email" placeholder="Email" className={`${field} sm:col-span-2`} />
-            <textarea name="notes" placeholder="Anything we should know?" rows={4} className={`${field} sm:col-span-2`} />
+            <AdmissionField name="parent_name" error={fieldErrors["parent_name"]}>
+              <input name="parent_name" placeholder="Full name *" className={field} required aria-invalid={!!fieldErrors["parent_name"]} aria-describedby={fieldErrors["parent_name"] ? "parent_name-error" : undefined} />
+            </AdmissionField>
+            <AdmissionField name="phone" error={fieldErrors["phone"]}>
+              <input name="phone" type="tel" placeholder="Phone number *" className={field} required aria-invalid={!!fieldErrors["phone"]} aria-describedby={fieldErrors["phone"] ? "phone-error" : undefined} />
+            </AdmissionField>
+            <AdmissionField name="email" error={fieldErrors["email"]} wide>
+              <input name="email" type="email" placeholder="Email" className={field} aria-invalid={!!fieldErrors["email"]} aria-describedby={fieldErrors["email"] ? "email-error" : undefined} />
+            </AdmissionField>
+            <AdmissionField name="notes" error={fieldErrors["notes"]} wide>
+              <textarea name="notes" placeholder="Anything we should know?" rows={4} className={field} aria-invalid={!!fieldErrors["notes"]} aria-describedby={fieldErrors["notes"] ? "notes-error" : undefined} />
+            </AdmissionField>
             {err && <p className="text-sm font-semibold text-destructive sm:col-span-2">{err}</p>}
             <button disabled={busy} className="rounded-full bg-accent px-6 py-3 font-bold text-accent-foreground hover:opacity-90 disabled:opacity-60 sm:col-span-2">{busy ? "Submitting…" : "Submit application"}</button>
           </form>

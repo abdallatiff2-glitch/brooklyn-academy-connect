@@ -13,6 +13,17 @@ const admission = admissionSchema.parse({
 });
 
 describe("Google Sheets admissions", () => {
+  it.each(["child_name", "date_of_birth", "class_applying", "parent_name", "phone"])("requires %s before sending an application", (key) => {
+    expect(admissionSchema.safeParse({ ...admission, [key]: "" }).success).toBe(false);
+    const missing: Record<string, unknown> = { ...admission };
+    delete missing[key];
+    expect(admissionSchema.safeParse(missing).success).toBe(false);
+  });
+
+  it("accepts an application with optional fields left blank", () => {
+    expect(admissionSchema.safeParse({ ...admission, email: "", previous_school: "", notes: "" }).success).toBe(true);
+  });
+
   it.each([
     ["childName", "Integration Test Pupil"],
     ["dateOfBirth", "2019-03-14"],
